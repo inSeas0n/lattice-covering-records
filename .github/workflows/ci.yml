@@ -1,0 +1,77 @@
+name: Verify Lattice Covering Records
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-python:
+    name: Bare-Stdlib Verifier, Pytest & Ruff
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check LF line endings, POSIX +x shebangs, and whitespace
+        run: |
+          git diff --check
+          python3 - <<'PY'
+          import pathlib, subprocess, sys
+          files = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8").split("\0")
+          bad_crlf = []
+          for rel in [f for f in files if f]:
+              data = pathlib.Path(rel).read_bytes()
+              if b"\r\n" in data:
+                  bad_crlf.append(rel)
+          if bad_crlf:
+              print("CRLF found in tracked files:", bad_crlf, file=sys.stderr)
+              sys.exit(1)
+          mode = subprocess.check_output(["git", "ls-files", "--stage", "verify_coverings_exact.py"]).decode("utf-8").strip().split()[0]
+          if mode != "100755":
+              print(f"Expected 100755 on verify_coverings_exact.py, got {mode}", file=sys.stderr)
+              sys.exit(1)
+          print(f"LF & POSIX +x hygiene PASS ({len([f for f in files if f])} tracked files, verify_coverings_exact.py={mode})")
+          PY
+      - name: Run bare-stdlib zero-float verifier (all 9 certs + campaign summary + SHA-256)
+        run: python3 verify_coverings_exact.py --check-sha256
+      - name: Install pytest and ruff
+        run: python3 -m pip install --upgrade pip pytest ruff
+      - name: Lint with ruff
+        run: ruff check verify_coverings_exact.py tests/
+      - name: Run pytest suite (including tamper & hygiene controls)
+        run: pytest tests/ -v
+
+  verify-lean-init:
+    name: Lean 4.36.0 Pure Init-Only Kernel Certificates
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan and Lean 4.36.0
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build pure Init-only lean_coverings package
+        working-directory: lean_coverings
+        run: lake build
+      - name: Audit axioms under -D warningAsError=true -D warn.sorry=true
+        working-directory: lean_coverings
+        run: |
+          lake env lean -D warningAsError=true -D warn.sorry=true CertAxioms.lean | tee axioms.out
+          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" axioms.out; then
+            echo "ERROR: Forbidden axiom detected!"
+            exit 1
+          fi
+      - name: Verify all 4 negative soundness controls fail compilation
+        working-directory: lean_coverings
+        run: |
+          for neg in Neg_Gap.lean Neg_DualSign.lean Neg_TightBound.lean Neg_BadPi.lean; do
+            echo "Checking negative control $neg (must fail)..."
+            if lake env lean "$neg"; then
+              echo "ERROR: Negative control $neg unexpectedly compiled!"
+              exit 1
+            fi
+            echo "PASS: $neg rejected by Lean kernel."
+          done

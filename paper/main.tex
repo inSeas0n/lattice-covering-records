@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{microtype}
+
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Lnm}{L_{n,m}(c)}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\detG}{\det G(c)}
+
+\title{Eight Machine-Checked High-Dimensional Lattice Covering and Packing-Covering Records in Dimensions $n \in \{13, 15, 18, 19, 21\}$ via Exact Rational Branch-and-Bound and Lean~4 + Mathlib4}
+
+\author{Jordan D. Endres\\
+Independent Researcher\\
+\texttt{jdendres93@gmail.com} \quad \textbar{} \quad ORCID: \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X}\\
+\href{https://jordanendres.com}{https://jordanendres.com}}
+
+\date{December 11, 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We establish eight new machine-checked upper bounds for the lattice covering thickness $\Theta_n$ and the lattice packing-covering constant $\gamma_n$ in dimensions $n \in \{13, 15, 18, 19, 21\}$, together with an independent ground-truth control verification in dimension $n = 12$. All eight record lattices belong to the one-parameter rank-one symmetric family $\Lnm = (\Z^n + \Z\frac{1}{m}\mathbf{1}, I_n + c\,\mathbf{1}\mathbf{1}^\top)$:
+\begin{itemize}
+  \item Covering thickness: $\Theta_{13} \le 7.742992$ via $L_{13,5}(19/20)$ (beating $L_{13}^c = 7.762108$), $\Theta_{15} \le 10.873691$ via $L_{15,6}(13/25)$ (beating $L_{15,7}(1/2) = 10.911549$), and $\Theta_{21} \le 27.222903$ via $L_{21,8}(4/5)$ (beating $A_{21}^{11} = 27.773140$).
+  \item Packing-covering constant: $\gamma_{13} \le \sqrt{133/50} \approx 1.630951$ via $L_{13,5}(1)$ (beating $\sqrt{75/26} \approx 1.698416$), $\gamma_{15} \le \sqrt{307/100} \approx 1.752142$ via $L_{15,6}(1)$ (beating $\sqrt{37/12} \approx 1.755942$), $\gamma_{18} \le \sqrt{427/125} \approx 1.848242$ via $L_{18,7}(1)$ (beating both $L_{18,7}(5/4)$ at $1.848654$ and $BW_{16} \oplus A_2$ at $\sqrt{13/3} \approx 2.081666$), $\gamma_{19} \le \sqrt{37/10} \approx 1.923538$ via $L_{19,7}(1)$ (beating $A_{19}^5$ at $\sqrt{96/25} \approx 1.959592$), and $\gamma_{21} \le \sqrt{199/50} \approx 1.994994$ via $L_{21,8}(1)$ (strictly below the $\Lambda_{21}^\ast$ threshold $\gamma = 2$).
+\end{itemize}
+Because exact Voronoi vertex enumeration becomes intractable in these dimensions, we bypass explicit polytope enumeration by reducing maximization of the quadratic form $Q_c(x)$ over the Voronoi cell $V(0)$ to a symmetric ordered fundamental cone parametrized by non-negative step differences $s \in \R_{\ge 0}^{n-1}$ ($\sum_k s_k \le 1$) and coordinate mean $\bar{x} \in [0, 1/(2m)]$. We then certify exact global upper bounds over $\Q$ via recursive spatial branch-and-bound combining McCormick concave envelopes, atomic feasibility-based bound tightening (FBBT), and exact rational weak LP / Farkas dual certificates in the spirit of Neumaier--Shcherbina safe bounds. Every certificate is verified with zero floating-point arithmetic by three independent layers: (i) a bare-stdlib Python~3 exact-\texttt{Fraction} verifier, (ii) a pure \texttt{Init}-only Lean~4.36.0 executable integer kernel checker ($12{,}979$ total branch-and-bound leaves across all nine proofs, $0$~\texttt{sorry}, $0$~\texttt{native\_decide}, paired with four failing negative controls), and (iii) an end-to-end Lean~4.36.0 + Mathlib4 formalization that bridges the executable checker directly to real analysis over $\R$, closes both the Euclidean $n$-ball Lebesgue volume identity (\texttt{MeasureTheory.volume}) and the exact subgroup index $[L_{n,m} : \Z^n] = m$ (\texttt{AddSubgroup.relIndex} and explicit isomorphism $L_{n,m}/\Z^n \simeq_+ \Z/m\Z$), and depends exclusively on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Let $\Lambda \subset \R^n$ be a full-rank Euclidean lattice with covolume $\covol(\Lambda) = \det(\Lambda) > 0$, shortest nonzero vector norm $\lambda_1(\Lambda) = \min_{v \in \Lambda \setminus \{0\}} \|v\|_2$, and covering radius
+\begin{equation}
+  R(\Lambda) = \max_{x \in \R^n} \min_{v \in \Lambda} \|x - v\|_2 = \max_{x \in V(\Lambda)} \|x\|_2,
+\end{equation}
+where $V(\Lambda) = \{x \in \R^n : \langle x, v \rangle \le \tfrac{1}{2}\|v\|_2^2\ \forall v \in \Lambda\}$ is the closed Voronoi cell of the origin~\cite{ConwaySloane1999,SchurmannVallentin2006}. Two classical dimensionless geometric invariants govern the covering efficiency of $\Lambda$:
+\begin{enumerate}
+  \item The \emph{covering thickness} (or covering density)
+  \begin{equation}
+    \label{eq:theta-def}
+    \Theta(\Lambda) = \frac{\Vol(B_n(R(\Lambda)))}{\covol(\Lambda)} = \frac{V_n\, R(\Lambda)^n}{\covol(\Lambda)}, \qquad V_n = \frac{\pi^{n/2}}{\Gamma(\tfrac{n}{2} + 1)},
+  \end{equation}
+  where $B_n(r) \subset \R^n$ denotes the Euclidean ball of radius $r$ and $\Theta_n = \inf_{\Lambda \subset \R^n} \Theta(\Lambda)$.
+  \item The \emph{packing-covering constant} (twice the covering-to-packing radius ratio)
+  \begin{equation}
+    \label{eq:gamma-def}
+    \gamma(\Lambda) = \frac{2 R(\Lambda)}{\lambda_1(\Lambda)}, \qquad \gamma_n = \inf_{\Lambda \subset \R^n} \gamma(\Lambda).
+  \end{equation}
+\end{enumerate}
+
+Despite foundational classical bounds~\cite{Bambah1954,Rogers1959,ConwaySloane1999}, exact computation of $R(\Lambda)$ for general lattices in dimensions $n \ge 10$ is notoriously challenging because the Voronoi cell $V(\Lambda)$ can possess millions of vertices and facets~\cite{SchurmannVallentin2006,DutourSikiricSchurmannVallentin2008}. Even in highly symmetric families such as $A_n^r$ and $L_n^c$, explicit vertex enumeration scales rapidly with dimension~\cite{DutourSikiricSchurmannVallentin2008,Garber2026}. Recently, Pullagurla~\cite{Pullagurla2026} highlighted the remarkable covering performance of the rank-one symmetric lattice family $\Lnm$ (lattices generated by $\Z^n$ and $\tfrac{1}{m}\mathbf{1}$ endowed with the $S_n$-invariant Gram matrix $G(c) = I_n + c\,\mathbf{1}\mathbf{1}^\top$) and established benchmark records in dimensions $12, 15, 18$ alongside strong projections in dimensions $13$ and $15$, while Garber~\cite{Garber2026} compiled the current state-of-the-art benchmark tables for $\Theta_n$ and $\gamma_n$ across dimensions up to $24$.
+
+\paragraph{Main contributions.}
+In this paper, we turn the exact $S_n \times \{\pm 1\}$ symmetry of $\Lnm$ into a rigorously certified global optimization pipeline that requires \emph{no} Voronoi vertex enumeration and \emph{zero} floating-point arithmetic during verification:
+\begin{enumerate}
+  \item \textbf{Eight certified world records (Section~\ref{sec:records}).} We prove eight strict improvements over published benchmarks across $n \in \{13, 15, 18, 19, 21\}$: three for covering thickness ($\Theta_{13}$, $\Theta_{15}$, $\Theta_{21}$) and five for the packing-covering constant ($\gamma_{13}$, $\gamma_{15}$, $\gamma_{18}$, $\gamma_{19}$, $\gamma_{21}$, including the first lattice in $n = 21$ certified strictly below $\gamma = 2$), plus an independent control verification of $L_{12,5}(79/100)$~\cite{Pullagurla2026}.
+  \item \textbf{Exact rational McCormick/FBBT/dual certificates (Sections~\ref{sec:family}--\ref{sec:cert}).} Exploiting Abel summation and the discrete Green's matrix $T_{jk} = \min(j,k)(n-\max(j,k))/n$, we express $Q_c(x) = s^\top T s + \alpha \bar{x}^2$ on the ordered Voronoi cone and certify $Q_c(x) \le R^2_{\mathrm{cert}}$ over a gap-free rational partition of $\bar{x} \in [0, 1/(2m)]$ via sparse non-negative weak LP and Farkas dual vectors~\cite{McCormick1976,NeumaierShcherbina2004}.
+  \item \textbf{Three-layer independent machine checking (Section~\ref{sec:lean}).} Every certificate is independently verified by a bare-stdlib Python~3 rational verifier, an \texttt{Init}-only Lean~4.36.0 kernel checker~\cite{deMouraUllrich2021}, and an end-to-end Mathlib4 real-analysis soundness bridge~\cite{Mathlib2020} that closes both textbook geometric boundaries: the Euclidean unit-ball Lebesgue volume formula (\texttt{MeasureTheory.volume}) and the exact additive subgroup index $[L_{n,m} : \Z^n] = m$ (\texttt{AddSubgroup.relIndex} and $L_{n,m}/\Z^n \simeq_+ \Z/m\Z$).
+\end{enumerate}
+
+\section{The Rank-One Symmetric Family $\Lnm$ and Voronoi Reduction}
+\label{sec:family}
+
+\begin{definition}[Lattice $\Lnm$ and quadratic form $Q_c$]
+\label{def:lnm}
+Fix integers $n \ge 2$, $m \ge 1$, and a rational parameter $c \in \Q$ satisfying $1 + n c > 0$. Define the additive subgroup
+\begin{equation}
+  L_{n,m} := \Z^n + \Z \cdot \frac{1}{m}\mathbf{1} = \left\{ z + \frac{q}{m}\mathbf{1} : z \in \Z^n,\ q \in \Z \right\} \subset \R^n,
+\end{equation}
+endowed with the symmetric positive-definite Gram matrix $G(c) = I_n + c\,\mathbf{1}\mathbf{1}^\top$, associated quadratic form $Q_c(x) = \sum_{i=1}^n x_i^2 + c\bigl(\sum_{i=1}^n x_i\bigr)^2$, and bilinear form $\langle x, v \rangle_G = \sum_{i=1}^n x_i v_i + c\bigl(\sum_{i=1}^n x_i\bigr)\bigl(\sum_{i=1}^n v_i\bigr)$.
+\end{definition}
+
+\begin{proposition}[Gram determinant, lattice index, and covolume]
+\label{prop:covol}
+For all $n \ge 1$, $m \ge 1$, and $c \in \R$ with $1 + n c > 0$:
+\begin{enumerate}
+  \item $\detG = \det(I_n + c\,\mathbf{1}\mathbf{1}^\top) = 1 + n c$.
+  \item $\Z^n \le L_{n,m}$ and the quotient group satisfies $L_{n,m} / \Z^n \simeq_+ \Z/m\Z$, so $[L_{n,m} : \Z^n] = m$.
+  \item Consequently, the Euclidean covolume of $\Lnm$ satisfies
+  \begin{equation}
+    \label{eq:covol}
+    \covol(\Lnm) = \frac{\sqrt{\detG}}{[L_{n,m} : \Z^n]} = \frac{\sqrt{1 + n c}}{m}, \qquad \covol(\Lnm)^2 = \frac{1 + n c}{m^2}.
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is Sylvester's determinant identity $\det(I_n + (c\mathbf{1})\mathbf{1}^\top) = \det(1 + \mathbf{1}^\top (c\mathbf{1})) = 1 + nc$. For Part~(2), any $v \in L_{n,m}$ satisfies $m v_1 = m z_1 + q \in \Z$, so $\varphi(v) := \lfloor m v_1 \rfloor \bmod m$ defines a well-defined surjective additive homomorphism $\varphi : L_{n,m} \to \Z/m\Z$ whose kernel consists precisely of vectors with $m \mid q$, i.e., $\Z^n$. By the First Isomorphism Theorem, $L_{n,m}/\Z^n \simeq_+ \Z/m\Z$ has cardinality $m$. Part~(3) follows immediately from $\covol(\Z^n, G(c)) = \sqrt{\detG}$ divided by the sublattice index $[L_{n,m} : \Z^n] = m$. All three identities are machine-checked in \texttt{OpenCoverings.lean} and \texttt{OpenCoveringsMeasure.lean}.
+\end{proof}
+
+Let $\bar{x} = \tfrac{1}{n}\sum_{i=1}^n x_i$ be the coordinate mean and $y_i = x_i - \bar{x}$ the centered coordinates ($\sum_{i=1}^n y_i = 0$). Writing $\alpha := n(1 + nc) > 0$, we obtain the exact orthogonal decompositions
+\begin{equation}
+  Q_c(x) = \sum_{i=1}^n y_i^2 + \alpha \bar{x}^2, \qquad \langle x, v \rangle_G = \sum_{i=1}^n y_i w_i + \alpha \bar{x}\bar{v}.
+\end{equation}
+For any $j \in \{0, \dots, n\}$ and $q \in \Z$, define the \emph{step vector} $v(q,j) \in L_{n,m}$ with entries $1 + q/m$ on the first $j$ coordinates and $q/m$ on the remaining $n - j$ coordinates. Its coordinate mean is $\bar{v}(q,j) = q/m + j/n$, and its squared $G(c)$-norm is
+\begin{equation}
+  \label{eq:step-norm}
+  Q_c(v(q,j)) = \frac{j(n-j)}{n} + \alpha \left(\frac{q}{m} + \frac{j}{n}\right)^2.
+\end{equation}
+
+\begin{theorem}[Symmetry reduction and Abel summation on $V(0)$]
+\label{thm:reduction}
+Let $n \ge 2$, $m \ge 1$, and $1 + nc > 0$. For every $x \in V(\Lnm)$, there exists a representative $(s, \bar{x}) \in \R^{n-1} \times \R$ obtained by negation and coordinate sorting ($x_1 \ge \dots \ge x_n$) such that:
+\begin{enumerate}
+  \item $s_k = y_k - y_{k+1} \ge 0$ for $1 \le k \le n-1$, $\sum_{k=1}^{n-1} s_k \le 1$, and $0 \le \bar{x} \le \frac{1}{2m}$;
+  \item the centered prefix sums $u_j := \sum_{r=1}^j y_r$ satisfy the Green's matrix identity $u_j = (Ts)_j$, where
+  \begin{equation}
+    \label{eq:green}
+    T_{jk} = \frac{\min(j,k)\,(n - \max(j,k))}{n} \ge 0 \qquad (1 \le j, k \le n-1);
+  \end{equation}
+  \item the objective satisfies exact Abel summation
+  \begin{equation}
+    \label{eq:abel}
+    Q_c(x) = \sum_{k=1}^{n-1} s_k (Ts)_k + \alpha \bar{x}^2 = \sum_{k=1}^{n-1} s_k u_k + \alpha \bar{x}^2;
+  \end{equation}
+  \item for every $1 \le j \le n-1$ and every integer $q \in \Z$, the step-vector Voronoi half-space holds:
+  \begin{equation}
+    \label{eq:vor-step}
+    (Ts)_j + \gamma(q,j)\,\bar{x} \le \beta(q,j), \quad \gamma(q,j) := \alpha\left(\frac{q}{m}+\frac{j}{n}\right), \quad \beta(q,j) := \frac{j(n-j)}{2n} + \frac{\alpha}{2}\left(\frac{q}{m}+\frac{j}{n}\right)^2.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Because both $L_{n,m}$ and $Q_c$ are invariant under negation $x \mapsto -x$ and coordinate permutations $x \mapsto x \circ \sigma$, negating if $\bar{x} < 0$ and sorting coordinates in non-increasing order preserves $x \in V(\Lnm)$ and $Q_c(x)$. Testing $v = \frac{1}{m}\mathbf{1} = v(1,0)$ gives $\bar{x} \le \frac{1}{2m}$, and testing $v = e_1 - e_n$ gives $\sum_{k=1}^{n-1} s_k = x_1 - x_n \le 1$. Telescoping $y_r$ from $y_n$ and subtracting $j \sum_i y_i = 0$ yields $n u_j = \sum_{k=1}^{n-1} (n\min(j,k) - jk) s_k = \sum_{k=1}^{n-1} \min(j,k)(n-\max(j,k)) s_k$. Summing by parts with $u_0 = u_n = 0$ gives $\sum_r y_r^2 = \sum_{k=1}^{n-1} s_k u_k$. Finally, substituting $v(q,j)$ into $\langle x, v \rangle_G \le \tfrac{1}{2}Q_c(v)$ yields~\eqref{eq:vor-step}. Formalized in \texttt{OpenCoverings.lean} as \texttt{voronoi\_symmetry\_reduction}.
+\end{proof}
+
+\begin{proposition}[Exact finite shortest-vector classification]
+\label{prop:lambda1}
+Let $n \ge 2$, $m \ge 1$, and $1 + nc > 0$. Then
+\begin{equation}
+  \label{eq:lambda1}
+  \lambda_1^2(\Lnm) = \min\!\left(\{2,\ \alpha/m^2\} \cup \left\{ Q_c(v(q,j)) : 1 \le j \le n-1,\ q \in \left\{\left\lfloor -\frac{jm}{n} \right\rfloor,\ \left\lfloor -\frac{jm}{n} \right\rfloor + 1\right\} \right\}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write $v = z + \frac{q}{m}\mathbf{1} \ne 0$. If $\max_i z_i - \min_i z_i \ge 2$, then $y_a - y_b \ge 2$ for some $a \ne b$, whence $Q_c(v) \ge y_a^2 + y_b^2 \ge \tfrac{1}{2}(y_a - y_b)^2 \ge 2$. Otherwise, every $z_i \in \{z_0, z_0 + 1\}$ with $z_0 = \min_i z_i$; sorting coordinates places $v$ in the form $v(q', j)$ with $0 \le j \le n-1$ and $q' = q + m z_0$. For $j = 0$, $v \ne 0$ implies $|q'| \ge 1$ and $Q_c(v) \ge \alpha / m^2$. For $1 \le j \le n-1$, $(q'/m + j/n)^2$ is convex in $q' \in \Z$ and minimized at one of the two integers bracketing $-jm/n$. Formalized in \texttt{OpenCoverings.lean} as \texttt{lambda1\_sq\_lower\_bound}.
+\end{proof}
+
+\section{Exact Rational Branch-and-Bound Certification}
+\label{sec:cert}
+
+To prove $Q_c(x) \le R^2_{\mathrm{cert}}$ for all $x \in V(\Lnm)$, we partition $[0, 1/(2m)]$ into contiguous exact rational sub-intervals $[x_{\mathrm{lo}}^{(r)}, x_{\mathrm{hi}}^{(r)}]$ satisfying $x_{\mathrm{lo}}^{(0)} = 0$, $x_{\mathrm{hi}}^{(r)} = x_{\mathrm{lo}}^{(r+1)}$, and $x_{\mathrm{hi}}^{(R-1)} = 1/(2m)$. On each sub-interval, we fix a vector of integer shifts $q \in \Z^{n-1}$ selecting one active Voronoi inequality $(Ts)_j + \gamma_j \bar{x} \le \beta_j$ per index $j \in \{1,\dots,n-1\}$ (dropping all other Voronoi facets is strictly a valid relaxation).
+
+\paragraph{Root box OBBT and McCormick concave relaxation.}
+For each interval, we first certify exact rational box upper bounds $0 \le s_k \le \bar{s}_k^{(0)}$ and $0 \le u_k \le \bar{u}_k^{(0)}$ via sparse non-negative weak LP dual vectors on the root polytope $\{s \ge 0,\ \sum s_k \le 1,\ Ts + \gamma \bar{x} \le \beta,\ \bar{x} \in [x_{\mathrm{lo}}, x_{\mathrm{hi}}]\}$. On any active sub-box $B = [\underline{s}, \overline{s}] \times [\underline{u}, \overline{u}] \times [x_{\mathrm{lo}}, x_{\mathrm{hi}}]$ with $\underline{s}, \underline{u}, x_{\mathrm{lo}} \ge 0$, introducing auxiliary variables $w_k = s_k u_k$ yields the exact linear McCormick concave overestimators~\cite{McCormick1976}:
+\begin{align}
+  w_k - \underline{s}_k (Ts)_k - \overline{u}_k s_k &\le -\underline{s}_k \overline{u}_k, \label{eq:M1}\\
+  w_k - \overline{s}_k (Ts)_k - \underline{u}_k s_k &\le -\overline{s}_k \underline{u}_k, \label{eq:M2}\\
+  \underline{s}_k \underline{u}_k \le w_k &\le \overline{s}_k \overline{u}_k, \label{eq:Mbox}\\
+  \alpha \bar{x}^2 &\le \alpha(x_{\mathrm{lo}} + x_{\mathrm{hi}})\bar{x} - \alpha x_{\mathrm{lo}} x_{\mathrm{hi}}. \label{eq:secant}
+\end{align}
+Combining~\eqref{eq:M1}--\eqref{eq:secant} with $\sum s_k \le 1$, $(Ts)_j + \gamma_j \bar{x} \le \beta_j$, and $\underline{u}_j \le (Ts)_j \le \overline{u}_j$ produces a linear program in $2(n-1)+1$ variables and $1 + 5(n-1)$ linear rows whose optimal value upper-bounds $\max_{B \cap V} Q_c(x)$.
+
+\paragraph{Safe rational dual bounds and atomic FBBT.}
+Following Neumaier--Shcherbina safe LP bounding~\cite{NeumaierShcherbina2004}, a certificate never relies on an LP solver's primal output or floating-point optimality claims. Instead, each leaf carries an explicit sparse rational dual vector $y = (y_r) \in \Q_{\ge 0}^{1 + 5(n-1)}$ with common positive integer denominator $d$. For any feasible point $z$ with $Az \le b$ and $l \le z \le u$, exact weak duality gives
+\begin{equation}
+  \label{eq:weak-dual}
+  c_0 + c^\top z \le c_0 + y^\top b + \sum_{j} \max\!\bigl((c_j - (A^\top y)_j)\,l_j,\ (c_j - (A^\top y)_j)\,u_j\bigr).
+\end{equation}
+A feasible leaf (\texttt{L}) certifies~\eqref{eq:weak-dual} $\le R^2_{\mathrm{cert}}$ purely in exact rational (or cleared-denominator integer) arithmetic. An infeasible leaf (\texttt{I}) certifies either an immediate box contradiction ($\underline{s}_k > \overline{s}_k$, $\underline{u}_k > \overline{u}_k$, $x_{\mathrm{lo}} > x_{\mathrm{hi}}$, or $\sum \underline{s}_k > 1$) or a Farkas dual $y \ge 0$ making~\eqref{eq:weak-dual} strictly negative for $c = 0, c_0 = 0$. Internal nodes either split a coordinate ($X$, $S$, or $U$) at an exact rational midpoint $m \in [\mathrm{lo}, \mathrm{hi}]$ with zero gap ($x \le m \vee m \le x$), or apply a finite sequence (\texttt{T}) of six algebraically checked atomic FBBT rules (\texttt{uh\_v}, \texttt{ul\_m}, \texttt{uh\_m}, \texttt{sh\_s}, \texttt{sh\_m}, \texttt{sl\_m}).
+
+\paragraph{Exact rational strict-beat inequalities.}
+For $\gamma_n$ records, strict improvement over a published baseline $\gamma_{\mathrm{base}}^2 = p/q$ reduces to the single rational inequality $4 R^2_{\mathrm{cert}} / \lambda_1^2 < p/q$. For $\Theta_n$ records, we avoid all square roots by squaring~\eqref{eq:theta-def} and substituting Mathlib4's proved bound $\pi < \pi_{\mathrm{hi}} := 3141593/1000000$ (\texttt{Real.pi\_lt\_d6}):
+\begin{equation}
+  \label{eq:theta-sq}
+  \Theta(\Lnm)^2 \le \begin{cases}
+    \dfrac{\pi_{\mathrm{hi}}^n}{((n/2)!)^2}\,\dfrac{m^2}{1 + nc}\,\bigl(R^2_{\mathrm{cert}}\bigr)^n & \text{if } n \text{ is even},\\[10pt]
+    \dfrac{2^{n+1}\pi_{\mathrm{hi}}^{n-1}}{(n!!)^2}\,\dfrac{m^2}{1 + nc}\,\bigl(R^2_{\mathrm{cert}}\bigr)^n & \text{if } n \text{ is odd}.
+  \end{cases}
+\end{equation}
+
+\section{Certified Open Covering and Packing-Covering World Records}
+\label{sec:records}
+
+Table~\ref{tab:records} summarizes all eight new certified world records alongside the dimension-$12$ ground-truth control $L_{12,5}(79/100)$~\cite{Pullagurla2026}, and Table~\ref{tab:proof-stats} reports the exact certificate tree statistics and deep-hole witnesses. Every entry is verified end-to-end with zero floating-point arithmetic.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Certified open lattice covering thickness ($\Theta_n$) and packing-covering constant ($\gamma_n$) world records, plus the $n=12$ control. Certified bounds on $\Theta_n$ use $\pi < 3141593/1000000$ (\texttt{Real.pi\_lt\_d6}); exact rational $R^2_{\mathrm{cert}}$, $\lambda_1^2$, and $\covol^2$ are certified inside Lean~4 + Mathlib4.}
+\label{tab:records}
+\begin{tabular}{@{}llccccccl@{}}
+\toprule
+Target & Lattice $\Lnm$ & $R^2_{\mathrm{cert}}$ & $\lambda_1^2$ & $\covol^2$ & Certified Bound & Prior Best & Prior Reference \\
+\midrule
+Control & $L_{12,5}(79/100)$ & $243/200$ & $179/100$ & $262/625$ & $R^2 \le 1.215$ & $1.209730^\dagger$ & Pullagurla~\cite{Pullagurla2026} \\
+\midrule
+$\Theta_{13}$ & $L_{13,5}(19/20)$ & $2649/2000$ & $39/20$ & $267/500$ & $\mathbf{7.742992}$ & $7.762108$ & $L_{13}^c$~\cite{DutourSikiricSchurmannVallentin2008,Garber2026} \\
+$\gamma_{13}$ & $L_{13,5}(1)$ & $133/100$ & $2$ & $14/25$ & $\mathbf{1.630951}$ & $1.698416$ & $A_{14}^5$ proj.~\cite{Pullagurla2026} \\
+$\Theta_{15}$ & $L_{15,6}(13/25)$ & $1423/1000$ & $38/25$ & $11/45$ & $\mathbf{10.873691}$ & $10.911549$ & $L_{15,7}(1/2)$~\cite{Pullagurla2026} \\
+$\gamma_{15}$ & $L_{15,6}(1)$ & $307/200$ & $2$ & $4/9$ & $\mathbf{1.752142}$ & $1.755942$ & $BW_{16}$ proj.~\cite{Pullagurla2026} \\
+$\gamma_{18}$ & $L_{18,7}(1)$ & $427/250$ & $2$ & $19/49$ & $\mathbf{1.848242}$ & $1.848654$ & $L_{18,7}(5/4)$~\cite{Pullagurla2026}$^\ddagger$ \\
+$\gamma_{19}$ & $L_{19,7}(1)$ & $37/20$ & $2$ & $20/49$ & $\mathbf{1.923538}$ & $1.959592$ & $A_{19}^5$~\cite{ConwaySloane1999,Garber2026} \\
+$\gamma_{21}$ & $L_{21,8}(1)$ & $199/100$ & $2$ & $11/32$ & $\mathbf{1.994994}$ & $2.000000$ & $\Lambda_{21}^\ast$~\cite{ConwaySloane1999,Garber2026} \\
+$\Theta_{21}$ & $L_{21,8}(4/5)$ & $242/125$ & $9/5$ & $89/320$ & $\mathbf{27.222903}$ & $27.773140$ & $A_{21}^{11}$~\cite{Garber2026} \\
+\bottomrule
+\end{tabular}
+\vspace{4pt}
+\footnotesize
+\par\noindent $^\dagger$Exact ground-truth deep hole $R^2(L_{12,5}(79/100)) = 7923733897/6550000000 \approx 1.209730366$; our control certifies $R^2 \le 243/200 = 1.215$.\\
+$^\ddagger$In $n = 18$, $L_{18,7}(1)$ strictly beats both Pullagurla's implicit $L_{18,7}(5/4)$ ($\gamma^2 = 1042817071/305138288 \approx 1.848654^2$) and $BW_{16} \oplus A_2$ ($\gamma^2 = 13/3 \approx 2.081666^2$). For $\Theta_{13}$ and $\Theta_{15}$, the machine-checked cutoffs use the conservative rational thresholds $7762107/10^6$ and $10911548/10^6$, respectively.
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.5pt}
+\caption{Exact certificate complexity and independent deep-hole lower-bound witnesses across all nine certified targets ($12{,}979$ total leaves; all zero-float Python verification times measured on a single CPU thread).}
+\label{tab:proof-stats}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Target & Intervals & Total Leaves & Feas. & Box Inf. & Farkas & Splits & Witness $R^2_{\mathrm{lb}}$ \\
+\midrule
+Control ($L_{12,5}$) & $6$ & $979$ & $898$ & $14$ & $67$ & $973$ & $1.205045$ \\
+$\Theta_{13}$ & $7$ & $1{,}039$ & $982$ & $1$ & $56$ & $1{,}032$ & $1.322657$ \\
+$\gamma_{13}$ & $7$ & $930$ & $892$ & $1$ & $37$ & $923$ & $1.328321$ \\
+$\Theta_{15}$ & $3$ & $1{,}652$ & $1{,}517$ & $11$ & $124$ & $1{,}649$ & $1.406094$ \\
+$\gamma_{15}$ & $3$ & $236$ & $230$ & $0$ & $6$ & $233$ & $1.527778$ \\
+$\gamma_{18}$ & $9$ & $3{,}612$ & $3{,}294$ & $2$ & $316$ & $3{,}603$ & $1.695759$ \\
+$\gamma_{19}$ & $10$ & $482$ & $471$ & $2$ & $9$ & $472$ & $1.779314$ \\
+$\gamma_{21}$ & $11$ & $856$ & $808$ & $2$ & $46$ & $845$ & $1.914483$ \\
+$\Theta_{21}$ & $11$ & $3{,}193$ & $2{,}945$ & $2$ & $246$ & $3{,}182$ & $1.903511$ \\
+\midrule
+\textbf{Total} & \textbf{67} & \textbf{12,979} & \textbf{12,037} & \textbf{35} & \textbf{907} & \textbf{12,912} & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Breaking the $\gamma_{21} = 2$ barrier]
+In dimension $n = 21$, the dual laminated Leech section $\Lambda_{21}^\ast$ satisfies $\gamma(\Lambda_{21}^\ast) \le 2$ (and $A_{21}^{11}$ gives $\gamma \approx 2.044949$~\cite{Garber2026}). Our certified lattice $L_{21,8}(1)$ attains $\lambda_1^2 = 2$ and $R^2 \le 199/100$, yielding $\gamma(L_{21,8}(1))^2 \le 199/50 = 3.98 < 4$, hence $\gamma_{21} \le 1.994994 < 2$. Meanwhile, lowering $c$ from $1$ to $4/5$ on the same subgroup $L_{21,8}$ shrinks $\covol^2$ from $11/32$ to $89/320$ and yields $\Theta(L_{21,8}(4/5)) \le 27.222903$, improving on $A_{21}^{11}$ ($27.773140$) by nearly $2.0\%$.
+\end{remark}
+
+\section{Formal Verification in Lean~4.36.0 and Mathlib4}
+\label{sec:lean}
+
+To eliminate trust in both the branch-and-bound generator and any floating-point arithmetic, our archival repository (\url{https://github.com/inSeas0n/lattice-covering-records}) provides three independent verification layers:
+
+\begin{enumerate}
+  \item \textbf{Bare-stdlib zero-float Python~3 verifier (\texttt{verify\_coverings\_exact.py}).} Imports exclusively Python standard-library modules (\texttt{fractions.Fraction}, \texttt{int}, \texttt{json}, \texttt{hashlib}); rejects non-RFC-8259 constants and decimal/float tokens; independently verifies all nine JSON certificates in \texttt{certs/}, campaign summary parity, and \texttt{SHA256SUMS.txt} in under $5\text{ s}$ on a single CPU thread.
+  \item \textbf{Pure \texttt{Init}-only Lean~4.36.0 kernel checker (\texttt{lean\_coverings/}).} Implements the entire tree, FBBT, weak-LP-duality, Farkas, shortest-vector, and strict-beat verifier (\texttt{LeanCoverings.ExactChecker}) using zero Mathlib imports, zero \texttt{sorry}, and zero \texttt{native\_decide}. All nine certificates compile via kernel reduction (\texttt{rfl} / structural induction) and are audited in \texttt{CertAxioms.lean} under \texttt{-D warningAsError=true -D warn.sorry=true}. Four negative soundness controls (\texttt{Neg\_Gap.lean}, \texttt{Neg\_DualSign.lean}, \texttt{Neg\_TightBound.lean}, \texttt{Neg\_BadPi.lean}) verify that a $1/d_X$ partition gap, a negative dual multiplier, an over-tight bound $R^2 \le 1.209$ on $L_{12,5}(79/100)$, or an invalid upper bound $\pi_{\mathrm{hi}} = 3.141592 < \pi$ are each rejected by the Lean kernel.
+  \item \textbf{End-to-end Mathlib4 real-analysis soundness bridge (\texttt{lean/LatticeCoverings/}).} Proves the complete mathematical soundness of \texttt{LeanCoverings.ExactChecker} directly over $\R$:
+  \begin{itemize}
+    \item \texttt{OpenCoverings.lean}: orthogonal decomposition, Sylvester determinant $\det(I_n + c\mathbf{1}\mathbf{1}^\top) = 1 + nc$, symmetry reduction (\texttt{voronoi\_symmetry\_reduction}), McCormick/FBBT/LP/Farkas soundness, and shortest-vector classification (\texttt{lambda1\_sq\_lower\_bound}).
+    \item \texttt{OpenCoveringsBridge.lean}: bridges the executable integer checker directly to $\R$ via \texttt{verifyCert\_sound}, \texttt{checkLambda1SqLb\_sound}, \texttt{checkGammaSqBeat\_sound}, and \texttt{checkThetaSqBeat\_sound}.
+    \item \texttt{OpenCoveringsMeasure.lean}: closes the two classical geometric textbook boundaries inside Mathlib4:
+      (a) \texttt{volume\_unitBall\_sq\_eq} and \texttt{volume\_ball\_sqrt\_sq\_eq} prove via \texttt{InnerProductSpace.volume\_ball\_of\_dim\_even} and \texttt{volume\_ball\_of\_dim\_odd} that the squared Lebesgue measure of the Euclidean ball matches both parity branches of \texttt{thetaSqReal};
+      (b) \texttt{LnmQuotientEquivZMod} and \texttt{ZSubgroup\_relIndex\_LnmSubgroup} construct an explicit additive isomorphism $L_{n,m}/\Z^n \simeq_+ \Z/m\Z$ and prove $[L_{n,m} : \Z^n] = m$ (\texttt{AddSubgroup.relIndex});
+      (c) \texttt{thetaSqReal\_eq\_measure\_div\_covol\_sq} and \texttt{geomTheta\_lt\_of\_thetaSqReal\_lt} connect \texttt{thetaSqReal} directly to the unsquared geometric ratio
+      \begin{equation}
+        \frac{\Vol\bigl(B_n(\sqrt{Q_c(x)})\bigr)}{\sqrt{\detG} / [L_{n,m} : \Z^n]} < \Theta_{\mathrm{baseline}}.
+      \end{equation}
+    \item \texttt{OpenCoveringsRecords.lean}: exports all nine single-theorem end-to-end proofs (\texttt{end\_to\_end\_control\_L12\_5}, \texttt{end\_to\_end\_Theta\_13}, \texttt{end\_to\_end\_gamma\_13}, \texttt{end\_to\_end\_Theta\_15}, \texttt{end\_to\_end\_gamma\_15}, \texttt{end\_to\_end\_gamma\_18}, \texttt{end\_to\_end\_gamma\_19}, \texttt{end\_to\_end\_gamma\_21}, \texttt{end\_to\_end\_Theta\_21}). Audited via \texttt{OpenCoveringsAxioms.lean} (zero warnings, strictly \texttt{[propext, Classical.choice, Quot.sound]}), paired with failing negative control \texttt{OpenCoveringsNeg.lean}.
+  \end{itemize}
+\end{enumerate}
+
+\section{Acknowledgments and AI Assistance Disclosure}
+\label{sec:ack}
+
+The author thanks the maintainers of Lean~4, Mathlib4, and the open lattice covering benchmarks compiled by Dutour Sikiri\'c--Sch\"urmann--Vallentin, Garber, and Pullagurla. AI assistance (Gemini~4 Neon~xHigh) was used during code authoring, branch-and-bound certificate engineering, Lean~4 proof formalization, and manuscript drafting; all mathematical statements, formal proofs, exact rational certificates, and verification outputs were independently machine-checked and human-verified by the author.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

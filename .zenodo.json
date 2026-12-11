@@ -1,0 +1,39 @@
+{
+  "title": "Machine-Checked High-Dimensional Lattice Covering and Packing-Covering Records (n = 13, 15, 18, 19, 21) via Exact Rational Branch-and-Bound and Lean 4 + Mathlib4",
+  "description": "Archival release providing eight machine-checked open world records for lattice covering thickness (Theta_13, Theta_15, Theta_21) and packing-covering constants (gamma_13, gamma_15, gamma_18, gamma_19, gamma_21) within the rank-1 symmetric family L_{n,m}(c) = (Z^n + Z*(1/m)*1, I_n + c*1*1^T), together with a ground-truth control certificate on L_{12,5}(79/100). Every covering radius upper bound is certified with zero floating-point arithmetic by an exact rational McCormick / FBBT / Neumaier-Shcherbina branch-and-bound proof tree verified independently by (1) a bare-stdlib Python 3 exact-Fraction verifier (verify_coverings_exact.py), (2) a pure Init-only Lean 4.36.0 executable integer kernel checker (lean_coverings/, 0 sorry, 0 native_decide, paired with 4 failing negative controls), and (3) an end-to-end Mathlib4 real-analysis soundness bridge (lean/, 0 sorry, 0 native_decide, standard axioms [propext, Classical.choice, Quot.sound] only) that closes both the Euclidean unit-ball Lebesgue volume formula (MeasureTheory.volume) and the exact lattice index [L_{n,m} : Z^n] = m (AddSubgroup.relIndex and explicit quotient isomorphism L_{n,m}/Z^n ~=+ ZMod m). Includes a LaTeX preprint manuscript (paper/, CC-BY-4.0), pytest verification suite with tamper controls, and SHA-256 archival manifest. Hybrid licensing: MIT (code), CC0-1.0 (certificates/data/witnesses), CC-BY-4.0 (paper/ manuscript).",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "CC0-1.0",
+  "creators": [
+    {
+      "name": "Endres, Jordan D.",
+      "orcid": "0009-0007-1081-324X"
+    }
+  ],
+  "keywords": [
+    "lattice coverings",
+    "covering thickness",
+    "packing-covering constant",
+    "Voronoi cell",
+    "covering radius",
+    "sphere covering",
+    "branch and bound",
+    "McCormick relaxation",
+    "exact rational verification",
+    "Lean 4",
+    "Mathlib4",
+    "computer-assisted proof"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/inSeas0n/lattice-covering-records",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://jordanendres.com",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

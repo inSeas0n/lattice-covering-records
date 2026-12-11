@@ -1,0 +1,9 @@
+name = "LeanCoverings"
+defaultTargets = ["LeanCoverings"]
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+
+[[lean_lib]]
+name = "LeanCoverings"

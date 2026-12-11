@@ -1,0 +1,17 @@
+name = "LatticeCoverings"
+defaultTargets = ["LatticeCoverings"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "LeanCoverings"
+path = "../lean_coverings"
+
+[[lean_lib]]
+name = "LatticeCoverings"

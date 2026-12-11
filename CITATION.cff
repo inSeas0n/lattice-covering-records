@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use these exact rational lattice covering certificates, Lean 4 / Mathlib4 formal proofs, preprint manuscript, or standalone verifier, please cite this archival dataset. Source code is MIT; certificates, tables, and proof witnesses are CC0-1.0; the manuscript in paper/ is CC-BY-4.0."
+title: "Machine-Checked High-Dimensional Lattice Covering and Packing-Covering Records (n = 13, 15, 18, 19, 21) via Exact Rational Branch-and-Bound and Lean 4 + Mathlib4"
+type: dataset
+version: "1.0.0"
+date-released: "2026-12-11"
+license:
+  - MIT
+  - CC0-1.0
+  - CC-BY-4.0
+repository-code: "https://github.com/inSeas0n/lattice-covering-records"
+url: "https://jordanendres.com"
+authors:
+  - family-names: "Endres"
+    given-names: "Jordan D."
+    email: "jdendres93@gmail.com"
+    website: "https://jordanendres.com"
+    orcid: "https://orcid.org/0009-0007-1081-324X"
+keywords:
+  - lattice-coverings
+  - covering-thickness
+  - packing-covering-constant
+  - voronoi-cell
+  - covering-radius
+  - branch-and-bound
+  - mccormick-relaxation
+  - exact-rational-verification
+  - lean4
+  - mathlib4
