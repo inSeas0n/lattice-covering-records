@@ -14,7 +14,7 @@
 
 **Author:** Jordan D. Endres (Independent Researcher · [jordanendres.com](https://jordanendres.com) · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X)) · **Preprint Source:** [`paper/main.tex`](paper/main.tex)
 
-> **Eight machine-checked open world records for lattice covering thickness ($\Theta_n$) and packing-covering constant ($\gamma_n$) across dimensions $n \in \{13, 15, 18, 19, 21\}$**, plus an independent dimension-12 ground-truth control ($L_{12,5}(79/100)$), certified with **zero floating-point arithmetic** via exact rational McCormick / FBBT / Neumaier–Shcherbina branch-and-bound proof trees and formally verified end-to-end in **Lean 4.36.0 + Mathlib4** (`0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
+> **Eight machine-checked open world records for lattice covering thickness ($`\Theta_n`$) and packing-covering constant ($`\gamma_n`$) across dimensions $`n \in \{13, 15, 18, 19, 21\}`$**, plus an independent dimension-12 ground-truth control ($`L_{12,5}(79/100)`$), certified with **zero floating-point arithmetic** via exact rational McCormick / FBBT / Neumaier–Shcherbina branch-and-bound proof trees and formally verified end-to-end in **Lean 4.36.0 + Mathlib4** (`0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
 
 ---
 
@@ -34,7 +34,7 @@ All nine lattices belong to the rank-one symmetric family $`L_{n,m}(c) = (\mathb
 | **$\gamma_{21}$** | **$L_{21,8}(1)$** | `199/100` | `2` | `11/32` | **`1.994994`** | `2.000000` | $\Lambda_{21}^{\ast}$ (`<= 2.0`, Leech dual proj.; $A_{21}^{11}$ `2.044949`) | `856` |
 | **$\Theta_{21}$** | **$L_{21,8}(4/5)$** | `242/125` | `9/5` | `89/320` | **`27.222903`** | `27.773140` | $A_{21}^{11}$ (Garber `arXiv:2611.28562v2` Table 1) | `3,193` |
 
-*(Total across all 9 certificates: `67` contiguous $\bar{x}$ intervals, `12,979` B&B leaves = `12,037` feasible + `35` box-infeasible + `907` Farkas-infeasible. All $\Theta_n$ inequalities use Mathlib4's proved upper bound $\pi < 3141593/1000000$ (`Real.pi_lt_d6`); conservative rational cutoffs `< 7.762107` and `< 10.911548` are enforced for $\Theta_{13}$ and $\Theta_{15}$.)*
+*(Total across all 9 certificates: `67` contiguous $`\bar{x}`$ intervals, `12,979` B&B leaves = `12,037` feasible + `35` box-infeasible + `907` Farkas-infeasible. All $`\Theta_n`$ inequalities use Mathlib4's proved upper bound $`\pi \lt 3141593/1000000`$ (`Real.pi_lt_d6`); conservative rational cutoffs `< 7.762107` and `< 10.911548` are enforced for $`\Theta_{13}`$ and $`\Theta_{15}`$.)*
 
 ---
 
