@@ -1,4 +1,10 @@
 <p align="center">
+  <a href="https://github.com/inSeas0n/lattice-covering-records/releases/tag/v1.0.0"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-covering-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.0.0"></a>
+  <a href="https://doi.org/10.5281/zenodo.25109001"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25109001.svg" alt="DOI 10.5281/zenodo.25109001"></a>
+  <a href="https://doi.org/10.5281/zenodo.25109000"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25109000-5c6370?style=flat-square" alt="Concept DOI 10.5281/zenodo.25109000"></a>
+</p>
+
+<p align="center">
   <a href="https://github.com/inSeas0n/lattice-covering-records/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/inSeas0n/lattice-covering-records/ci.yml?branch=main&style=flat-square&label=CI" alt="Verify Lattice Covering Records"></a>
   <a href="https://orcid.org/0009-0007-1081-324X"><img src="https://img.shields.io/badge/ORCID-0009--0007--1081--324X-a6ce39?style=flat-square&logo=orcid&logoColor=white" alt="ORCID"></a>
   <a href="https://jordanendres.com"><img src="https://img.shields.io/badge/Author_Site-jordanendres.com-7472fe?style=flat-square" alt="Author Website"></a>
@@ -10,9 +16,9 @@
   <a href="LICENSE-PAPER-CCBY4"><img src="https://img.shields.io/badge/Preprint-CC--BY--4.0-8b5cf6?style=flat-square" alt="Preprint License: CC-BY-4.0"></a>
 </p>
 
-# High-Dimensional Lattice Covering and Packing-Covering Records (`n = 13, 15, 18, 19, 21`)
+# High-Dimensional Lattice Covering and Packing-Covering Records (`v1.0.0`, `n = 13, 15, 18, 19, 21`)
 
-**Author:** Jordan D. Endres (Independent Researcher · [jordanendres.com](https://jordanendres.com) · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X)) · **Preprint Source:** [`paper/main.tex`](paper/main.tex)
+**Version `v1.0.0` DOI:** [`10.5281/zenodo.25109001`](https://doi.org/10.5281/zenodo.25109001) *(Concept: [`10.5281/zenodo.25109000`](https://doi.org/10.5281/zenodo.25109000))* · **Preprint Source:** [`paper/main.tex`](paper/main.tex) · **Author:** Jordan D. Endres (Independent Researcher · [jordanendres.com](https://jordanendres.com) · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X))
 
 > **Eight machine-checked open world records for lattice covering thickness ($`\Theta_n`$) and packing-covering constant ($`\gamma_n`$) across dimensions $`n \in \{13, 15, 18, 19, 21\}`$**, plus an independent dimension-12 ground-truth control ($`L_{12,5}(79/100)`$), certified with **zero floating-point arithmetic** via exact rational McCormick / FBBT / Neumaier–Shcherbina branch-and-bound proof trees and formally verified end-to-end in **Lean 4.36.0 + Mathlib4** (`0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
 
@@ -29,8 +35,8 @@ All nine lattices belong to the rank-one symmetric family $`L_{n,m}(c) = (\mathb
 | **$\gamma_{13}$** | **$L_{13,5}(1)$** | `133/100` | `2` | `14/25` | **`1.630951`** | `1.698416` | Pullagurla Nov 25, 2026 rescaled $A_{14}^5$ proj. ($`\gamma^2 = 75/26`$) | `930` |
 | **$\Theta_{15}$** | **$L_{15,6}(13/25)$** | `1423/1000` | `38/25` | `11/45` | **`10.873691`** | `10.911549` | Pullagurla $L_{15,7}(1/2)$ (`decomposition.ai`, 2026-12-07) | `1,652` |
 | **$\gamma_{15}$** | **$L_{15,6}(1)$** | `307/200` | `2` | `4/9` | **`1.752142`** | `1.755942` | Pullagurla Dec 2026 $BW_{16}$ min-vec proj. ($`\gamma^2 = 37/12`$) | `236` |
-| **$\gamma_{18}$** | **$L_{18,7}(1)$** | `427/250` | `2` | `19/49` | **`1.848242`** | `1.848654` | Pullagurla implicit $L_{18,7}(5/4)$ & $BW_{16} \oplus A_2$ (`2.081666`) | `3,612` |
-| **$\gamma_{19}$** | **$L_{19,7}(1)$** | `37/20` | `2` | `20/49` | **`1.923538`** | `1.959592` | $A_{19}^5$ ($`\gamma^2 = 96/25`$) | `482` |
+| **$\gamma_{18}$** | **$L_{18,7}(1)$** | `427/250` | `2` | `19/49` | **`1.848243`** | `1.848654` | Pullagurla implicit $L_{18,7}(5/4)$ & $BW_{16} \oplus A_2$ (`2.081666`) | `3,612` |
+| **$\gamma_{19}$** | **$L_{19,7}(1)$** | `37/20` | `2` | `20/49` | **`1.923539`** | `1.959592` | $A_{19}^5$ ($`\gamma^2 = 96/25`$) | `482` |
 | **$\gamma_{21}$** | **$L_{21,8}(1)$** | `199/100` | `2` | `11/32` | **`1.994994`** | `2.000000` | $\Lambda_{21}^{\ast}$ (`<= 2.0`, Leech dual proj.; $A_{21}^{11}$ `2.044949`) | `856` |
 | **$\Theta_{21}$** | **$L_{21,8}(4/5)$** | `242/125` | `9/5` | `89/320` | **`27.222903`** | `27.773140` | $A_{21}^{11}$ (Garber `arXiv:2611.28562v2` Table 1) | `3,193` |
 
@@ -94,6 +100,27 @@ lattice-covering-records/
 ├── SHA256SUMS.txt              # LF SHA-256 archival manifest over all tracked files
 ├── CITATION.cff / .zenodo.json / codemeta.json
 └── LICENSE / LICENSE-MIT / LICENSE-DATA-CC0 / LICENSE-PAPER-CCBY4
+```
+
+---
+
+## Citation & Archival Identifiers
+
+- **Zenodo Version `v1.0.0` DOI:** [`10.5281/zenodo.25109001`](https://doi.org/10.5281/zenodo.25109001)
+- **Zenodo Concept DOI (all versions):** [`10.5281/zenodo.25109000`](https://doi.org/10.5281/zenodo.25109000)
+- **Machine-Readable Metadata:** [`CITATION.cff`](CITATION.cff) · [`codemeta.json`](codemeta.json) · [`.zenodo.json`](.zenodo.json)
+
+```bibtex
+@dataset{Endres2026LatticeCoveringRecords,
+  author    = {Endres, Jordan D.},
+  title     = {Machine-Checked High-Dimensional Lattice Covering and Packing-Covering Records (n = 13, 15, 18, 19, 21) via Exact Rational Branch-and-Bound and Lean 4 + Mathlib4},
+  version   = {v1.0.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25109001},
+  url       = {https://doi.org/10.5281/zenodo.25109001},
+  note      = {Concept DOI: 10.5281/zenodo.25109000; ORCID: 0009-0007-1081-324X}
+}
 ```
 
 ---

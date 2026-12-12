@@ -4,7 +4,7 @@
   "name": "lattice-covering-records",
   "description": "Machine-checked high-dimensional lattice covering thickness (Theta_13, Theta_15, Theta_21) and packing-covering constant (gamma_13, gamma_15, gamma_18, gamma_19, gamma_21) world records plus control L_{12,5}(79/100), certified with zero floating-point arithmetic via exact rational McCormick/FBBT/Neumaier-Shcherbina branch-and-bound trees, a pure Init-only Lean 4.36.0 integer kernel checker, and an end-to-end Lean 4.36.0 + Mathlib4 real-analysis soundness bridge closing the Euclidean ball Lebesgue volume and lattice index [L_{n,m} : Z^n] = m boundaries.",
   "version": "1.0.0",
-  "datePublished": "2026-12-11",
+  "datePublished": "2026-12-12",
   "license": [
     "https://spdx.org/licenses/MIT",
     "https://spdx.org/licenses/CC0-1.0",
@@ -36,5 +36,6 @@
     "exact-rational-verification",
     "lean4",
     "mathlib4"
-  ]
+  ],
+  "identifier": "https://doi.org/10.5281/zenodo.25109001"
 }
