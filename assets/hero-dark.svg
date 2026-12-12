@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="lc-hero-dark-t lc-hero-dark-d">
+  <title id="lc-hero-dark-t">High-Dimensional Lattice Covering Records</title>
+  <desc id="lc-hero-dark-d">8 Machine-Checked World Records (Θ13, γ13, Θ15, γ15, γ18, γ19, γ21, Θ21) + L12,5 Control</desc>
+  <defs>
+    <linearGradient id="lc-hero-dark-crown" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4C96FF"/>
+      <stop offset="20%" stop-color="#A8A7FF"/>
+      <stop offset="44%" stop-color="#FF62A1"/>
+      <stop offset="58%" stop-color="#FF595E"/>
+      <stop offset="76%" stop-color="#FFD22E"/>
+      <stop offset="90%" stop-color="#1CD173"/>
+      <stop offset="100%" stop-color="#79C7FF"/>
+    </linearGradient>
+    <clipPath id="lc-hero-dark-card-clip">
+      <rect x="8" y="8" width="1184" height="224" rx="18"/>
+    </clipPath>
+    <radialGradient id="lc-hero-dark-glow" cx="50%" cy="0%" r="72%">
+      <stop offset="0%" stop-color="#1CD173" stop-opacity="0.16"/>
+      <stop offset="65%" stop-color="#1CD173" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#1CD173" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lc-hero-dark-emb-bg" cx="38%" cy="32%" r="72%">
+      <stop offset="0%" stop-color="#132B27"/>
+      <stop offset="58%" stop-color="#0B161A"/>
+      <stop offset="100%" stop-color="#060B0F"/>
+    </radialGradient>
+    <radialGradient id="lc-hero-dark-emb-ball" cx="42%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#1CD173" stop-opacity="0.34"/>
+      <stop offset="70%" stop-color="#3085FF" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#3085FF" stop-opacity="0.04"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="1184" height="224" rx="18" fill="#141619" stroke="#2C313C" stroke-width="1.2"/>
+  <g clip-path="url(#lc-hero-dark-card-clip)">
+    <rect x="8" y="8" width="1184" height="224" fill="url(#lc-hero-dark-glow)"/>
+    <rect x="8" y="8" width="1184" height="4" fill="url(#lc-hero-dark-crown)"/>
+  </g>
+  <g>
+    <circle cx="104.0" cy="122.0" r="68.0" fill="url(#lc-hero-dark-emb-bg)" stroke="#245E46" stroke-width="2.5"/>
+    <circle cx="104.0" cy="122.0" r="24.5" fill="url(#lc-hero-dark-emb-ball)" stroke="#1CD173" stroke-width="2.1" stroke-opacity="0.92"/>
+    <circle cx="132.9" cy="129.7" r="24.5" fill="url(#lc-hero-dark-emb-ball)" stroke="#4C96FF" stroke-width="1.35" stroke-opacity="0.68"/>
+    <circle cx="111.7" cy="150.9" r="24.5" fill="url(#lc-hero-dark-emb-ball)" stroke="#4C96FF" stroke-width="1.35" stroke-opacity="0.68"/>
+    <circle cx="82.8" cy="143.2" r="24.5" fill="url(#lc-hero-dark-emb-ball)" stroke="#4C96FF" stroke-width="1.35" stroke-opacity="0.68"/>
+    <circle cx="75.1" cy="114.3" r="24.5" fill="url(#lc-hero-dark-emb-ball)" stroke="#4C96FF" stroke-width="1.35" stroke-opacity="0.68"/>
+    <circle cx="96.3" cy="93.1" r="24.5" fill="url(#lc-hero-dark-emb-ball)" stroke="#4C96FF" stroke-width="1.35" stroke-opacity="0.68"/>
+    <circle cx="125.2" cy="100.8" r="24.5" fill="url(#lc-hero-dark-emb-ball)" stroke="#4C96FF" stroke-width="1.35" stroke-opacity="0.68"/>
+    <line x1="104.0" y1="122.0" x2="117.1" y2="135.1" stroke="#FFD22E" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.72"/>
+    <line x1="104.0" y1="122.0" x2="99.2" y2="139.9" stroke="#FFD22E" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.72"/>
+    <line x1="104.0" y1="122.0" x2="86.1" y2="126.8" stroke="#FFD22E" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.72"/>
+    <line x1="104.0" y1="122.0" x2="90.9" y2="108.9" stroke="#FFD22E" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.72"/>
+    <line x1="104.0" y1="122.0" x2="108.8" y2="104.1" stroke="#FFD22E" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.72"/>
+    <line x1="104.0" y1="122.0" x2="121.9" y2="117.2" stroke="#FFD22E" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.72"/>
+    <polygon points="117.1,130.6 121.6,135.1 117.1,139.6 112.6,135.1" fill="#FFD22E"/>
+    <polygon points="99.2,135.4 103.7,139.9 99.2,144.4 94.7,139.9" fill="#FFD22E"/>
+    <polygon points="86.1,122.3 90.6,126.8 86.1,131.3 81.6,126.8" fill="#FFD22E"/>
+    <polygon points="90.9,104.4 95.4,108.9 90.9,113.4 86.4,108.9" fill="#FFD22E"/>
+    <polygon points="108.8,99.6 113.3,104.1 108.8,108.6 104.3,104.1" fill="#FFD22E"/>
+    <polygon points="121.9,112.7 126.4,117.2 121.9,121.7 117.4,117.2" fill="#FFD22E"/>
+    <circle cx="104.0" cy="122.0" r="5.2" fill="#FFFFFF"/>
+    <circle cx="132.9" cy="129.7" r="3.4" fill="#6FE8B0"/>
+    <circle cx="111.7" cy="150.9" r="3.4" fill="#6FE8B0"/>
+    <circle cx="82.8" cy="143.2" r="3.4" fill="#6FE8B0"/>
+    <circle cx="75.1" cy="114.3" r="3.4" fill="#6FE8B0"/>
+    <circle cx="96.3" cy="93.1" r="3.4" fill="#6FE8B0"/>
+    <circle cx="125.2" cy="100.8" r="3.4" fill="#6FE8B0"/>
+  </g>
+  <g transform="translate(214.0,42.0)">
+    <path d="M 0 -6.5 A 6.5 6.5 0 0 1 6.5 0" fill="none" stroke="#4285F4" stroke-width="2.7"/>
+    <path d="M 6.5 0 A 6.5 6.5 0 0 1 0 6.5" fill="none" stroke="#EA4335" stroke-width="2.7"/>
+    <path d="M 0 6.5 A 6.5 6.5 0 0 1 -6.5 0" fill="none" stroke="#FBBC04" stroke-width="2.7"/>
+    <path d="M -6.5 0 A 6.5 6.5 0 0 1 0 -6.5" fill="none" stroke="#34A853" stroke-width="2.7"/>
+    <circle cx="0" cy="0" r="3.0" fill="#141619"/>
+  </g>
+  <text x="230" y="46.5" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" font-weight="700" letter-spacing="0.95" fill="#6FE8B0">EXACT RATIONAL B&amp;B + LEAN 4.36.0 &amp; MATHLIB4 · v1.0.0</text>
+  <text x="204" y="88" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="30" font-weight="800" letter-spacing="-0.5" fill="#F0F2F5">High-Dimensional Lattice Covering Records</text>
+  <text x="204" y="116" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#C7CDD6">8 Machine-Checked World Records (Θ<tspan baseline-shift="sub" font-size="72%">13</tspan>, γ<tspan baseline-shift="sub" font-size="72%">13</tspan>, Θ<tspan baseline-shift="sub" font-size="72%">15</tspan>, γ<tspan baseline-shift="sub" font-size="72%">15</tspan>, γ<tspan baseline-shift="sub" font-size="72%">18</tspan>, γ<tspan baseline-shift="sub" font-size="72%">19</tspan>, γ<tspan baseline-shift="sub" font-size="72%">21</tspan>, Θ<tspan baseline-shift="sub" font-size="72%">21</tspan>) + L<tspan baseline-shift="sub" font-size="72%">12,5</tspan> Control</text>
+  <g transform="translate(204.0,152.0)">
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#1CD173" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#1CD173"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">8 World Records</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#6FE8B0">Θ<tspan baseline-shift="sub" font-size="72%">13,15,21</tspan> · γ<tspan baseline-shift="sub" font-size="72%">13,15,18,19,21</tspan></text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#245E46" stroke-width="0.6" opacity="0.55"/>
+  </g>
+  <g transform="translate(450.0,152.0)">
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#4C96FF" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#4C96FF"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">168-Job Init Lean</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#8EBCFF">9 certs · 0 sorry · 4 Neg</text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#2E4E80" stroke-width="0.6" opacity="0.55"/>
+  </g>
+  <g transform="translate(696.0,152.0)">
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#8D8BFF" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#8D8BFF"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">47 Mathlib4 Thms</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#BCB9FF">Vol + [L<tspan baseline-shift="sub" font-size="72%">n,m</tspan>:Z<tspan baseline-shift="super" font-size="72%">n</tspan>]=m</text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#424087" stroke-width="0.6" opacity="0.55"/>
+  </g>
+  <g transform="translate(942.0,152.0)">
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="#1A1C20" stroke="#2C313C" stroke-width="1"/>
+    <rect x="0" y="0" width="4" height="56.0" rx="2" fill="#FFD22E" opacity="0.9"/>
+    <circle cx="17" cy="19" r="4" fill="#FFD22E"/>
+    <text x="28" y="23.5" font-family="'Google Sans', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#F0F2F5">12,979 B&amp;B Leaves</text>
+    <text x="14" y="42" font-family="'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.2" fill="#FFE074">Zero-float · 67 slices</text>
+    <rect x="0" y="0" width="232.0" height="56.0" rx="12" fill="none" stroke="#6B561B" stroke-width="0.6" opacity="0.55"/>
+  </g>
+</svg>

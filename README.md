@@ -1,4 +1,12 @@
 <p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+    <img alt="High-Dimensional Lattice Covering and Packing-Covering Records (v1.0.0: 8 open world records, 12,979 exact rational B&amp;B leaves, Lean 4.36.0 + Mathlib4)" src="assets/hero-light.svg" width="100%">
+  </picture>
+</p>
+
+<p align="center">
   <a href="https://github.com/inSeas0n/lattice-covering-records/releases/tag/v1.0.0"><img src="https://img.shields.io/github/v/release/inSeas0n/lattice-covering-records?style=flat-square&color=e5a000&label=Release" alt="Release v1.0.0"></a>
   <a href="https://doi.org/10.5281/zenodo.25109001"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.25109001.svg" alt="DOI 10.5281/zenodo.25109001"></a>
   <a href="https://doi.org/10.5281/zenodo.25109000"><img src="https://img.shields.io/badge/Concept_DOI-10.5281%2Fzenodo.25109000-5c6370?style=flat-square" alt="Concept DOI 10.5281/zenodo.25109000"></a>
@@ -21,6 +29,14 @@
 **Version `v1.0.0` DOI:** [`10.5281/zenodo.25109001`](https://doi.org/10.5281/zenodo.25109001) *(Concept: [`10.5281/zenodo.25109000`](https://doi.org/10.5281/zenodo.25109000))* · **Preprint Source:** [`paper/main.tex`](paper/main.tex) · **Author:** Jordan D. Endres (Independent Researcher · [jordanendres.com](https://jordanendres.com) · ORCID [`0009-0007-1081-324X`](https://orcid.org/0009-0007-1081-324X))
 
 > **Eight machine-checked open world records for lattice covering thickness ($`\Theta_n`$) and packing-covering constant ($`\gamma_n`$) across dimensions $`n \in \{13, 15, 18, 19, 21\}`$**, plus an independent dimension-12 ground-truth control ($`L_{12,5}(79/100)`$), certified with **zero floating-point arithmetic** via exact rational McCormick / FBBT / Neumaier–Shcherbina branch-and-bound proof trees and formally verified end-to-end in **Lean 4.36.0 + Mathlib4** (`0 sorry`, `0 native_decide`, standard axioms `[propext, Classical.choice, Quot.sound]` only).
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/records-chart-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/records-chart-light.svg">
+    <img alt="Certified open lattice covering thickness and packing-covering world records versus prior benchmarks and exact rational branch-and-bound tree sizes across 12,979 leaves" src="assets/records-chart-light.svg" width="100%">
+  </picture>
+</p>
 
 ---
 
@@ -91,6 +107,7 @@ lake env lean -D warningAsError=true -D warn.sorry=true LatticeCoverings/OpenCov
 
 ```text
 lattice-covering-records/
+├── assets/                     # Dual-theme Camo-safe hero and record-summary SVGs
 ├── certs/                      # 9 exact-rational JSON certificates + campaign summary (CC0-1.0)
 ├── lean_coverings/             # Pure Init-only Lean 4.36.0 checker, 9 cert modules, CertAxioms, 4 Neg_* (MIT)
 ├── lean/                       # Standalone Lean 4.36.0 + Mathlib4 soundness bridge & geometry proofs (MIT)
