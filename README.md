@@ -150,3 +150,5 @@ This repository uses hybrid open licensing:
 - **Preprint manuscript (`paper/`):** [`CC-BY-4.0`](LICENSE-PAPER-CCBY4)
 
 **AI Assistance Disclosure:** AI assistance (**Gemini 4 Neon xHigh**) was used during software engineering, branch-and-bound certificate construction, Lean 4 formalization, and manuscript drafting. All mathematical statements, formal proofs, exact rational certificates, and empirical verification outputs remain independently machine-checked and human-verified by Jordan D. Endres.
+
+**Affiliation Disclaimer:** This work is independent research by Jordan D. Endres and is not affiliated with, endorsed by, sponsored by, or officially connected to Google LLC, Google DeepMind, or Alphabet Inc. Any references to Gemini or Google products denote third-party tools used or evaluated; all trademarks belong to their respective owners.
