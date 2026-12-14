@@ -1,24 +1,6 @@
-\documentclass[11pt]{article}
+\documentclass[10pt,letterpaper]{article}
 
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs}
-\usepackage{array}
-\usepackage{geometry}
-\usepackage{hyperref}
-\usepackage{microtype}
-
-\geometry{margin=1in}
-\emergencystretch=2em
-
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{remark}[theorem]{Remark}
+\usepackage{jdendres-report}
 
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -29,27 +11,32 @@
 \newcommand{\covol}{\operatorname{covol}}
 \newcommand{\detG}{\det G(c)}
 
-\title{Eight Machine-Checked High-Dimensional Lattice Covering and Packing-Covering Records in Dimensions $n \in \{13, 15, 18, 19, 21\}$ via Exact Rational Branch-and-Bound and Lean~4 + Mathlib4}
-
-\author{Jordan D. Endres\\
-Independent Researcher\\
-\texttt{jdendres93@gmail.com} \quad \textbar{} \quad ORCID: \href{https://orcid.org/0009-0007-1081-324X}{0009-0007-1081-324X}\\
-\href{https://jordanendres.com}{https://jordanendres.com}}
-
-\date{December 11, 2026}
+\jdCategory{DISCRETE GEOMETRY \& FORMAL PROOF REPORT}
+\jdVersion{v1.0.0}
+\jdDate{December 11, 2026}
+\jdRunningTitle{Eight Machine-Checked High-Dimensional Lattice Covering \& Packing-Covering Records}
+\jdTitle{Eight Machine-Checked High-Dimensional Lattice Covering and Packing-Covering Records in Dimensions $n \in \{13, 15, 18, 19, 21\}$ via Exact Rational Branch-and-Bound and Lean~4 + Mathlib4}
+\jdRepo{https://github.com/inSeas0n/lattice-covering-records}{github.com/inSeas0n/lattice-covering-records}
+\jdDoi{https://doi.org/10.5281/zenodo.25109001}{10.5281/zenodo.25109001}
+\jdWeb{https://jordanendres.com/papers/lattice-covering-records}{jordanendres.com/papers/lattice-covering-records}
 
 \begin{document}
+\jdMakeTitle
 
-\maketitle
-
-\begin{abstract}
+\begin{jdabstract}
 We establish eight new machine-checked upper bounds for the lattice covering thickness $\Theta_n$ and the lattice packing-covering constant $\gamma_n$ in dimensions $n \in \{13, 15, 18, 19, 21\}$, together with an independent ground-truth control verification in dimension $n = 12$. All eight record lattices belong to the one-parameter rank-one symmetric family $\Lnm = (\Z^n + \Z\frac{1}{m}\mathbf{1}, I_n + c\,\mathbf{1}\mathbf{1}^\top)$:
 \begin{itemize}
   \item Covering thickness: $\Theta_{13} \le 7.742992$ via $L_{13,5}(19/20)$ (beating $L_{13}^c = 7.762108$), $\Theta_{15} \le 10.873691$ via $L_{15,6}(13/25)$ (beating $L_{15,7}(1/2) = 10.911549$), and $\Theta_{21} \le 27.222903$ via $L_{21,8}(4/5)$ (beating $A_{21}^{11} = 27.773140$).
   \item Packing-covering constant: $\gamma_{13} \le \sqrt{133/50} < 1.630951$ via $L_{13,5}(1)$ (beating $\sqrt{75/26} \approx 1.698416$), $\gamma_{15} \le \sqrt{307/100} < 1.752142$ via $L_{15,6}(1)$ (beating $\sqrt{37/12} \approx 1.755942$), $\gamma_{18} \le \sqrt{427/125} < 1.848243$ via $L_{18,7}(1)$ (beating both $L_{18,7}(5/4)$ at $1.848654$ and $BW_{16} \oplus A_2$ at $\sqrt{13/3} \approx 2.081666$), $\gamma_{19} \le \sqrt{37/10} < 1.923539$ via $L_{19,7}(1)$ (beating $A_{19}^5$ at $\sqrt{96/25} \approx 1.959592$), and $\gamma_{21} \le \sqrt{199/50} < 1.994994$ via $L_{21,8}(1)$ (strictly below the $\Lambda_{21}^\ast$ threshold $\gamma = 2$).
 \end{itemize}
 Because exact Voronoi vertex enumeration becomes intractable in these dimensions, we bypass explicit polytope enumeration by reducing maximization of the quadratic form $Q_c(x)$ over the Voronoi cell $V(0)$ to a symmetric ordered fundamental cone parametrized by non-negative step differences $s \in \R_{\ge 0}^{n-1}$ ($\sum_k s_k \le 1$) and coordinate mean $\bar{x} \in [0, 1/(2m)]$. We then certify exact global upper bounds over $\Q$ via recursive spatial branch-and-bound combining McCormick concave envelopes, atomic feasibility-based bound tightening (FBBT), and exact rational weak LP / Farkas dual certificates in the spirit of Neumaier--Shcherbina safe bounds. Every certificate is verified with zero floating-point arithmetic by three independent layers: (i) a bare-stdlib Python~3 exact-\texttt{Fraction} verifier, (ii) a pure \texttt{Init}-only Lean~4.36.0 executable integer kernel checker ($12{,}979$ total branch-and-bound leaves across all nine proofs, $0$~\texttt{sorry}, $0$~\texttt{native\_decide}, paired with four failing negative controls), and (iii) an end-to-end Lean~4.36.0 + Mathlib4 formalization that bridges the executable checker directly to real analysis over $\R$, closes both the Euclidean $n$-ball Lebesgue volume identity (\texttt{MeasureTheory.volume}) and the exact subgroup index $[L_{n,m} : \Z^n] = m$ (\texttt{AddSubgroup.relIndex} and explicit isomorphism $L_{n,m}/\Z^n \simeq_+ \Z/m\Z$), and depends exclusively on the standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
-\end{abstract}
+\end{jdabstract}
+
+\jdkpistrip
+  {8 Records}{3 $\Theta_n$ + 5 $\gamma_n$ ($n=13..21$)}
+  {$\gamma_{21} < 1.995$}{First 21D lattice below $\gamma = 2$}
+  {12,979 Leaves}{Zero-float rational B\&B trees}
+  {3-Layer Lean 4}{Init + Mathlib4 \textperiodcentered\ 0 sorry}
 
 \section{Introduction}
 \label{sec:intro}
@@ -203,13 +190,14 @@ Table~\ref{tab:records} summarizes all eight new certified world records alongsi
 
 \begin{table}[t]
 \centering
-\small
-\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
 \caption{Certified open lattice covering thickness ($\Theta_n$) and packing-covering constant ($\gamma_n$) world records, plus the $n=12$ control. Certified bounds on $\Theta_n$ use $\pi < 3141593/1000000$ (\texttt{Real.pi\_lt\_d6}); exact rational $R^2_{\mathrm{cert}}$, $\lambda_1^2$, and $\covol^2$ are certified inside Lean~4 + Mathlib4.}
 \label{tab:records}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}llccccccl@{}}
 \toprule
-Target & Lattice $\Lnm$ & $R^2_{\mathrm{cert}}$ & $\lambda_1^2$ & $\covol^2$ & Certified Bound & Prior Best & Prior Reference \\
+\jdheadrow \textsf{\textbf{Target}} & \textsf{\textbf{Lattice $\Lnm$}} & \textsf{\textbf{$R^2_{\mathrm{cert}}$}} & \textsf{\textbf{$\lambda_1^2$}} & \textsf{\textbf{$\covol^2$}} & \textsf{\textbf{Certified Bound}} & \textsf{\textbf{Prior Best}} & \textsf{\textbf{Prior Reference}} \\
 \midrule
 Control & $L_{12,5}(79/100)$ & $243/200$ & $179/100$ & $262/625$ & $R^2 \le 1.215$ & $1.209730^\dagger$ & Pullagurla~\cite{Pullagurla2026} \\
 \midrule
@@ -223,6 +211,7 @@ $\gamma_{21}$ & $L_{21,8}(1)$ & $199/100$ & $2$ & $11/32$ & $\mathbf{1.994994}$ 
 $\Theta_{21}$ & $L_{21,8}(4/5)$ & $242/125$ & $9/5$ & $89/320$ & $\mathbf{27.222903}$ & $27.773140$ & $A_{21}^{11}$~\cite{Garber2026} \\
 \bottomrule
 \end{tabular}
+}
 \vspace{4pt}
 \footnotesize
 \par\noindent $^\dagger$Exact ground-truth deep hole $R^2(L_{12,5}(79/100)) = 7923733897/6550000000 \approx 1.209730366$; our control certifies $R^2 \le 243/200 = 1.215$.\\
@@ -231,13 +220,13 @@ $^\ddagger$In $n = 18$, $L_{18,7}(1)$ strictly beats both Pullagurla's implicit 
 
 \begin{table}[t]
 \centering
-\small
-\setlength{\tabcolsep}{4.5pt}
+\footnotesize
+\setlength{\tabcolsep}{6.0pt}
 \caption{Exact certificate complexity and independent deep-hole lower-bound witnesses across all nine certified targets ($12{,}979$ total leaves; all zero-float Python verification times measured on a single CPU thread).}
 \label{tab:proof-stats}
 \begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-Target & Intervals & Total Leaves & Feas. & Box Inf. & Farkas & Splits & Witness $R^2_{\mathrm{lb}}$ \\
+\jdheadrow \textsf{\textbf{Target}} & \textsf{\textbf{Intervals}} & \textsf{\textbf{Total Leaves}} & \textsf{\textbf{Feas.}} & \textsf{\textbf{Box Inf.}} & \textsf{\textbf{Farkas}} & \textsf{\textbf{Splits}} & \textsf{\textbf{Witness $R^2_{\mathrm{lb}}$}} \\
 \midrule
 Control ($L_{12,5}$) & $6$ & $979$ & $898$ & $14$ & $67$ & $973$ & $1.205045$ \\
 $\Theta_{13}$ & $7$ & $1{,}039$ & $982$ & $1$ & $56$ & $1{,}032$ & $1.322657$ \\
@@ -261,7 +250,7 @@ In dimension $n = 21$, the dual laminated Leech section $\Lambda_{21}^\ast$ sati
 \section{Formal Verification in Lean~4.36.0 and Mathlib4}
 \label{sec:lean}
 
-To eliminate trust in both the branch-and-bound generator and any floating-point arithmetic, our archival repository (\url{https://github.com/inSeas0n/lattice-covering-records}, Zenodo Version DOI~\href{https://doi.org/10.5281/zenodo.25109001}{\texttt{10.5281/zenodo.25109001}}, Concept DOI~\href{https://doi.org/10.5281/zenodo.25109000}{\texttt{10.5281/zenodo.25109000}}) provides three independent verification layers:
+To eliminate trust in both the branch-and-bound generator and any floating-point arithmetic, our archival repository (\url{https://github.com/inSeas0n/lattice-covering-records}, Zenodo Version DOI~\href{https://doi.org/10.5281/zenodo.25109001}{\texttt{10.5281/\allowbreak zenodo.25109001}}, Concept DOI~\href{https://doi.org/10.5281/zenodo.25109000}{\texttt{10.5281/\allowbreak zenodo.25109000}}) provides three independent verification layers:
 
 \begin{enumerate}
   \item \textbf{Bare-stdlib zero-float Python~3 verifier (\texttt{verify\_coverings\_exact.py}).} Imports exclusively Python standard-library modules (\texttt{fractions.Fraction}, \texttt{int}, \texttt{json}, \texttt{hashlib}); rejects non-RFC-8259 constants and decimal/float tokens; independently verifies all nine JSON certificates in \texttt{certs/}, campaign summary parity, and \texttt{SHA256SUMS.txt} in under $5\text{ s}$ on a single CPU thread.
