@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252.28 181.42" width="89.00mm" height="64.00mm">
+  <defs>
+    <marker id="arr" viewBox="0 0 8 8" refX="7.0" refY="4.0" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0.8 1.2 L 7.2 4.0 L 0.8 6.8 z" fill="#121317"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 8 8" refX="7.0" refY="4.0" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0.8 1.2 L 7.2 4.0 L 0.8 6.8 z" fill="#1557C9"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 8 8" refX="7.0" refY="4.0" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0.8 1.2 L 7.2 4.0 L 0.8 6.8 z" fill="#0B6B3A"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 8 8" refX="7.0" refY="4.0" markerWidth="5.2" markerHeight="5.2" orient="auto-start-reverse">
+      <path d="M 0.8 1.2 L 7.2 4.0 L 0.8 6.8 z" fill="#525864"/>
+    </marker>
+    <linearGradient id="ag-rainbow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2980FF"/>
+      <stop offset="28%" stop-color="#17C376"/>
+      <stop offset="56%" stop-color="#F4AE10"/>
+      <stop offset="80%" stop-color="#FA4D40"/>
+      <stop offset="100%" stop-color="#7C4DFF"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .panel-id { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 9.0px; font-weight: 700; fill: #121317; }
+    .panel-title { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 7.4px; font-weight: 700; fill: #121317; }
+    .lbl-bold { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 7.0px; font-weight: 700; fill: #121317; }
+    .lbl { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 6.8px; font-weight: 400; fill: #24272E; }
+    .lbl-sub { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 6.4px; font-weight: 400; fill: #525864; }
+    .node-hdr { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 7.0px; font-weight: 700; fill: #121317; }
+    .node-body { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 6.6px; font-weight: 400; fill: #24272E; }
+    .ax-tick { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 6.8px; font-weight: 400; fill: #24272E; }
+    .ax-title { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 7.2px; font-weight: 700; fill: #121317; }
+    .val-lbl { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 6.9px; font-weight: 700; fill: #121317; }
+    .direct { font-family: "Helvetica Neue", Arial, "Segoe UI", sans-serif; font-size: 6.9px; font-weight: 700; fill: #121317; }
+  </style>
+  <rect x="0" y="0" width="252.28" height="181.42" fill="#FFFFFF"/>
+<text x="2.0" y="10.5" class="panel-id">a</text><text x="13.5" y="10.5" class="panel-title">Certified R²_cert ceiling vs. deep-hole witness R²_lb</text>
+  <line x1="32.0" y1="96.0" x2="242.0" y2="96.0" stroke="#EAEEF5" stroke-width="0.6"/><text x="27.5" y="98.3" text-anchor="end" class="ax-tick">1.2</text><line x1="32.0" y1="78.5" x2="242.0" y2="78.5" stroke="#EAEEF5" stroke-width="0.6"/><text x="27.5" y="80.8" text-anchor="end" class="ax-tick">1.4</text><line x1="32.0" y1="61.0" x2="242.0" y2="61.0" stroke="#EAEEF5" stroke-width="0.6"/><text x="27.5" y="63.3" text-anchor="end" class="ax-tick">1.6</text><line x1="32.0" y1="43.5" x2="242.0" y2="43.5" stroke="#EAEEF5" stroke-width="0.6"/><text x="27.5" y="45.8" text-anchor="end" class="ax-tick">1.8</text><line x1="32.0" y1="26.0" x2="242.0" y2="26.0" stroke="#EAEEF5" stroke-width="0.6"/><text x="27.5" y="28.3" text-anchor="end" class="ax-tick">2.0</text><line x1="39.3" y1="103.0" x2="39.3" y2="106.0" stroke="#121317" stroke-width="0.7"/><text x="39.3" y="114.2" text-anchor="middle" class="ax-tick">L12</text><line x1="63.7" y1="103.0" x2="63.7" y2="106.0" stroke="#121317" stroke-width="0.7"/><text x="63.7" y="114.2" text-anchor="middle" class="ax-tick">Θ13</text><line x1="88.2" y1="103.0" x2="88.2" y2="106.0" stroke="#121317" stroke-width="0.7"/><text x="88.2" y="114.2" text-anchor="middle" class="ax-tick">γ13</text><line x1="112.6" y1="103.0" x2="112.6" y2="106.0" stroke="#121317" stroke-width="0.7"/><text x="112.6" y="114.2" text-anchor="middle" class="ax-tick">Θ15</text><line x1="137.0" y1="103.0" x2="137.0" y2="106.0" stroke="#121317" stroke-width="0.7"/><text x="137.0" y="114.2" text-anchor="middle" class="ax-tick">γ15</text><line x1="161.4" y1="103.0" x2="161.4" y2="106.0" stroke="#121317" stroke-width="0.7"/><text x="161.4" y="114.2" text-anchor="middle" class="ax-tick">γ18</text><line x1="185.8" y1="103.0" x2="185.8" y2="106.0" stroke="#121317" stroke-width="0.7"/><text x="185.8" y="114.2" text-anchor="middle" class="ax-tick">γ19</text><line x1="210.3" y1="103.0" x2="210.3" y2="106.0" stroke="#121317" stroke-width="0.7"/><text x="210.3" y="114.2" text-anchor="middle" class="ax-tick">Θ21</text><line x1="234.7" y1="103.0" x2="234.7" y2="106.0" stroke="#121317" stroke-width="0.7"/><text x="234.7" y="114.2" text-anchor="middle" class="ax-tick">γ21</text><polygon points="39.3,94.7 63.7,85.1 88.2,84.6 112.6,76.5 137.0,66.7 161.4,51.6 185.8,39.1 210.3,31.6 234.7,26.9 234.7,33.5 210.3,34.4 185.8,45.3 161.4,52.6 137.0,67.3 112.6,78.0 88.2,84.8 63.7,85.3 39.3,95.6" fill="#17C376" opacity="0.13"/><path d="M 39.3 94.7 L 63.7 85.1 L 88.2 84.6 L 112.6 76.5 L 137.0 66.7 L 161.4 51.6 L 185.8 39.1 L 210.3 31.6 L 234.7 26.9" fill="none" stroke="#13A363" stroke-width="1.65"/><circle cx="39.3" cy="94.7" r="2.3" fill="#13A363" stroke="#FFFFFF" stroke-width="0.9"/><circle cx="63.7" cy="85.1" r="2.3" fill="#13A363" stroke="#FFFFFF" stroke-width="0.9"/><circle cx="88.2" cy="84.6" r="2.3" fill="#13A363" stroke="#FFFFFF" stroke-width="0.9"/><circle cx="112.6" cy="76.5" r="2.3" fill="#13A363" stroke="#FFFFFF" stroke-width="0.9"/><circle cx="137.0" cy="66.7" r="2.3" fill="#13A363" stroke="#FFFFFF" stroke-width="0.9"/><circle cx="161.4" cy="51.6" r="2.3" fill="#13A363" stroke="#FFFFFF" stroke-width="0.9"/><circle cx="185.8" cy="39.1" r="2.3" fill="#13A363" stroke="#FFFFFF" stroke-width="0.9"/><circle cx="210.3" cy="31.6" r="2.3" fill="#13A363" stroke="#FFFFFF" stroke-width="0.9"/><circle cx="234.7" cy="26.9" r="2.3" fill="#13A363" stroke="#FFFFFF" stroke-width="0.9"/><path d="M 39.3 95.6 L 63.7 85.3 L 88.2 84.8 L 112.6 78.0 L 137.0 67.3 L 161.4 52.6 L 185.8 45.3 L 210.3 34.4 L 234.7 33.5" fill="none" stroke="#2980FF" stroke-width="1.35" stroke-dasharray="3 2"/><circle cx="39.3" cy="95.6" r="2.0" fill="#FFFFFF" stroke="#2980FF" stroke-width="1.2"/><circle cx="63.7" cy="85.3" r="2.0" fill="#FFFFFF" stroke="#2980FF" stroke-width="1.2"/><circle cx="88.2" cy="84.8" r="2.0" fill="#FFFFFF" stroke="#2980FF" stroke-width="1.2"/><circle cx="112.6" cy="78.0" r="2.0" fill="#FFFFFF" stroke="#2980FF" stroke-width="1.2"/><circle cx="137.0" cy="67.3" r="2.0" fill="#FFFFFF" stroke="#2980FF" stroke-width="1.2"/><circle cx="161.4" cy="52.6" r="2.0" fill="#FFFFFF" stroke="#2980FF" stroke-width="1.2"/><circle cx="185.8" cy="45.3" r="2.0" fill="#FFFFFF" stroke="#2980FF" stroke-width="1.2"/><circle cx="210.3" cy="34.4" r="2.0" fill="#FFFFFF" stroke="#2980FF" stroke-width="1.2"/><circle cx="234.7" cy="33.5" r="2.0" fill="#FFFFFF" stroke="#2980FF" stroke-width="1.2"/><text x="97.9" y="40.0" text-anchor="start" class="direct" fill="#0B6B3A">R²_cert (exact Q UB)</text><text x="151.7" y="89.0" text-anchor="middle" class="direct" fill="#1557C9">Witness R²_lb (deep hole)</text><line x1="32.0" y1="19.0" x2="32.0" y2="103.0" stroke="#121317" stroke-width="0.8"/><line x1="32.0" y1="103.0" x2="242.0" y2="103.0" stroke="#121317" stroke-width="0.8"/><text x="10.5" y="61.0" text-anchor="middle" transform="rotate(-90 10.5 61.0)" class="ax-title">Squared radius R²</text><text x="137.0" y="125.8" text-anchor="middle" class="ax-title">Certified target (n = 12–21)</text>
+  <line x1="4" y1="131" x2="248" y2="131" stroke="#D8DFE9" stroke-width="0.65"/>
+  <text x="4" y="142" class="panel-title">Certified covering thickness Θn records (Mathlib4)</text>
+  <rect x="4" y="148" width="78" height="29" rx="3.2" fill="#E6F8EE" stroke="#13A363" stroke-width="0.75"/>
+  <text x="9" y="159.5" class="lbl-bold" fill="#0B6B3A">Θ13 ≤ 7.743</text>
+  <text x="9" y="171.0" class="lbl-sub">vs. 7.762 (L13,5)</text>
+  <rect x="87" y="148" width="78" height="29" rx="3.2" fill="#EAF2FF" stroke="#2980FF" stroke-width="0.75"/>
+  <text x="92" y="159.5" class="lbl-bold" fill="#1557C9">Θ15 ≤ 10.874</text>
+  <text x="92" y="171.0" class="lbl-sub">vs. 10.912 (L15,6)</text>
+  <rect x="170" y="148" width="78" height="29" rx="3.2" fill="#F0ECFF" stroke="#6B42E8" stroke-width="0.75"/>
+  <text x="175" y="159.5" class="lbl-bold" fill="#4C35C4">Θ21 ≤ 27.223</text>
+  <text x="175" y="171.0" class="lbl-sub">vs. 27.773 (-2.0%)</text>
+</svg>
