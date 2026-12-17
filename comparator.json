@@ -1,0 +1,68 @@
+{
+  "schema_version": "palomar-comparator-v1",
+  "challenge_module": "Challenge",
+  "solution_module": "LeanCoverings",
+  "theorem_names": [
+    "LeanCoverings.checkTree_tighten_intro",
+    "LeanCoverings.checkTree_splitX_intro",
+    "LeanCoverings.checkTree_splitS_intro",
+    "LeanCoverings.checkTree_splitU_intro",
+    "LeanCoverings.checkInterval_intro",
+    "LeanCoverings.verifyCert_intro",
+    "LeanCoverings.Gamma15.cert_ok",
+    "LeanCoverings.Theta13.theta_beat_ok",
+    "LeanCoverings.Gamma13.lambda1_lb_ok",
+    "LeanCoverings.Gamma13.gamma_beat_ok",
+    "LeanCoverings.Theta15.theta_beat_ok",
+    "LeanCoverings.Gamma15.lambda1_lb_ok",
+    "LeanCoverings.Gamma15.gamma_beat_ok",
+    "LeanCoverings.Gamma18.lambda1_lb_ok",
+    "LeanCoverings.Gamma18.gamma_beat_ok",
+    "LeanCoverings.Gamma19.lambda1_lb_ok",
+    "LeanCoverings.Gamma19.gamma_beat_ok",
+    "LeanCoverings.Gamma21.lambda1_lb_ok",
+    "LeanCoverings.Gamma21.gamma_beat_ok",
+    "LeanCoverings.Theta21.theta_beat_ok"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true,
+  "lake_dir": "lean_coverings",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "challenge_file": "lean_coverings/Challenge.lean",
+  "companion_mathlib_challenge_file": "lean/Challenge.lean",
+  "comparator_hash": "a19c99f5745124c5bc80d940a6f655aaf18618cb6ddd07f28855b34a71d5038f",
+  "file_sha256": {
+    "lean_coverings/Challenge.lean": "f78b0292e1625b48e88334821935063e16f05662db32855e51245665c6b6f7a4",
+    "lean_coverings/LeanCoverings.lean": "9e0d1307c2eddede9713c64ac83996ac340054ac34b17a0bee13130d2d15218c",
+    "lean_coverings/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lean_coverings/lakefile.toml": "1811c782e05c4f62462dc7c2ea3e564664405f8830d5c8d96ccf30023a5d6fd6",
+    "lean_coverings/lake-manifest.json": "e60e36b950f315e3f98bf28d28c04992ce0275018bf5c14c6cb0f62bbe2ec6ec",
+    "lean/Challenge.lean": "9c62ea06f179c3132e09493726c51e394a6a75a1ae84872cab8655db54f4f631",
+    "lean/LatticeCoverings.lean": "f3a780493308c2f4b433da0e3d003eb642c7c830ea663c9a682817aa9c117b15",
+    "lean/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lean/lakefile.toml": "86fd1f0572704d68576a68094f4fe4bd265fc44562762e1283dcfeeef92fd48b",
+    "lean/lake-manifest.json": "f9207cde160fdaad8b8e4757e581e28a62d478da740f05dc9af04041f5b070ef"
+  },
+  "paranoid_kernel_receipt": {
+    "lean_check_level": "KERNEL_PARANOID",
+    "kernels_passed": [
+      "con-leche",
+      "con-ron",
+      "lean-kernel-challenge",
+      "leanchecker-paranoid",
+      "nanoda_bin"
+    ],
+    "kernels_skipped": [
+      "lean4lean:incompatible_olean_header_v4.36.0",
+      "ndjson-replay:mathlib_closure_skipped"
+    ],
+    "paranoid_checked_files": 2,
+    "paranoid_theorems_checked": 20,
+    "note": "Dual-layer Lean 4.36.0 verification: Pure-Init lean_coverings/Challenge.lean (20 theorems replayed across all 5 independent kernels including full 236-leaf Gamma15.cert_ok + all 13 zero-axiom arithmetic beats + 6 BnB tree rules; all 22 record theorems restated and checked by lean-kernel-challenge) plus Mathlib4 lean/Challenge.lean (all 9 end-to-end R Voronoi/volume/covolume theorems checked by lean-kernel-challenge).",
+    "verify_command": "agy-verify publish-audit --repo lattice-covering-records --paranoid --palomar-ready --pretty"
+  }
+}

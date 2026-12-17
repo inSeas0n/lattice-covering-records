@@ -1,0 +1,234 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Eight Certified Lattice Covering & Packing-Covering Records in Dimensions 13-21 (Lean 4.36.0 Pure-Init + Mathlib4 End-to-End Proofs)"
+  description: >-
+    Dual-layer Lean 4 (v4.36.0) formalization and archival v1.0.0 CC0-1.0 dataset certifying
+    8 open world records across dimensions 13, 15, 18, 19, and 21 (Theta_13, gamma_13, Theta_15,
+    gamma_15, gamma_18, gamma_19, gamma_21, Theta_21) plus the L_{12,5}(79/100) ground-truth
+    control (9 certificates, 12,979 branch-and-bound leaves total). Layer 1 (lean_coverings/,
+    Pure-Init Lean 4.36.0, 0 Mathlib) verifies exact integer-scaled McCormick/FBBT/LP dual
+    certificates and rational covering/packing-covering beats via minimal-import
+    lean_coverings/Challenge.lean across 5 independent kernels (Lean 4.36.0,
+    leanchecker-paranoid, nanoda_bin, con-leche, con-ron). Layer 2 (lean/, Mathlib4 v4.36.0)
+    bridges the executable checker end-to-end to continuous R Voronoi cells, MeasureTheory.volume
+    unit-ball geometry, and AddSubgroup.relIndex lattice covolumes via lean/Challenge.lean.
+  authors:
+    - "Jordan D. Endres"
+  responsible_maintainers:
+    - "Jordan D. Endres"
+  license: "MIT AND CC0-1.0"
+
+classification:
+  arxiv:
+    - "math.MG"
+    - "math.CO"
+    - "math.OC"
+    - "cs.LO"
+  msc2020:
+    - "52C17"
+    - "11H31"
+    - "68V15"
+
+sources:
+  - title: "Eight Certified Lattice Covering & Packing-Covering Records in Dimensions 13-21"
+    authors:
+      - "Jordan D. Endres"
+    id: "https://doi.org/10.5281/zenodo.25109001"
+    type: "article"
+    location: "v1.0.0 Exact Certificates & CC-BY-4.0 Monograph (paper/main.tex)"
+    relationship: "formalizes"
+    license: "CC0-1.0"
+    author_endorsement: "participated"
+    note: "Version v1.0.0 DOI: https://doi.org/10.5281/zenodo.25109001 (2026-12-10); Concept DOI: https://doi.org/10.5281/zenodo.25109000; author ORCID: https://orcid.org/0009-0007-1081-324X; manuscript source at paper/main.tex."
+
+related_formalizations:
+  - id: "https://github.com/pmhayden/passive-quantum-memory"
+    relationship: "other"
+    note: >-
+      Structural alignment with Patrick Hayden's Palomar minimal-import Challenge.lean,
+      formalization.yaml (v0.4), and comparator.json verification convention (arXiv:2611.21749);
+      mathematically independent lattice covering thickness and packing-covering formalization
+      combining a Pure-Init Lean 4.36.0 checker with an end-to-end Mathlib4 real-analysis bridge.
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini 4 Neon xHigh"
+      framework: "Antigravity"
+      tool_setup: "Pure-Init Lean 4.36.0 + Mathlib4 v4.36.0 Lake builds, #guard_msgs axiom pinning, 4 Pure-Init + 1 Mathlib4 negative controls, zero-float Python verifier, and agy-verify 5-kernel replay"
+      cost:
+        hardware: "CPU-only Lean 4.36.0 verification (0 B GPU)"
+  notes: >-
+    Research direction, branch-and-bound certificate architecture, real-analysis bridge proofs,
+    and verification gates were directed and reviewed by Jordan D. Endres
+    (ORCID 0009-0007-1081-324X) with AI assistance from Gemini 4 Neon xHigh; all Lean 4.36.0
+    proofs, negative controls, zero-float Python checks, and independent external kernel replays
+    (leanchecker-paranoid, nanoda_bin, con-leche, con-ron) were independently machine-checked.
+    Independent research by Jordan D. Endres; not affiliated with, endorsed by, sponsored by,
+    or officially connected to Google LLC, Google DeepMind, Alphabet Inc., or Springer Nature /
+    Nature Portfolio.
+
+status:
+  scope: >-
+    Dual-layer Lean 4.36.0 verification (0 sorryAx, 0 native_decide, 0 Lean.ofReduceBool):
+    (1) Pure-Init layer (lean_coverings/Challenge.lean) restates all 22 headline certificate and
+    arithmetic-beat theorems across all 9 certificates (12,979 leaves) and replays 20 theorems
+    (all 13 zero-axiom arithmetic beats, all 6 ExactChecker BnB tree rules, and the full 236-leaf
+    Gamma15.cert_ok tree) across all 5 independent kernels (Lean 4.36.0, leanchecker-paranoid,
+    nanoda_bin, con-leche, con-ron), with all 9 cert_ok trees additionally axiom-audited in
+    lean_coverings/CertAxioms.lean and 4 negative controls failing compilation;
+    (2) Mathlib4 real-analysis bridge (lean/Challenge.lean) restates and axiom-pins all 9
+    end-to-end R Voronoi, MeasureTheory.volume, and AddSubgroup.relIndex record theorems strictly
+    within standard Lean/Mathlib axioms [propext, Classical.choice, Quot.sound].
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  lean_toolchain: "leanprover/lean4:v4.36.0"
+  challenge_file: "lean_coverings/Challenge.lean"
+  verification_command: "cd lean_coverings && lake build && cd ../lean && lake build && agy-verify publish-audit --repo lattice-covering-records --paranoid --palomar-ready --pretty"
+  main_results:
+    - declaration: "LeanCoverings.verifyCert_intro"
+      file: "lean_coverings/LeanCoverings/ExactChecker.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LeanCoverings.Theta13.theta_beat_ok"
+      file: "lean_coverings/LeanCoverings/Cert_Theta13.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "LeanCoverings.Gamma13.gamma_beat_ok"
+      file: "lean_coverings/LeanCoverings/Cert_Gamma13.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "LeanCoverings.Theta15.theta_beat_ok"
+      file: "lean_coverings/LeanCoverings/Cert_Theta15.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "LeanCoverings.Gamma15.cert_ok"
+      file: "lean_coverings/LeanCoverings/Cert_Gamma15.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LeanCoverings.Gamma15.gamma_beat_ok"
+      file: "lean_coverings/LeanCoverings/Cert_Gamma15.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "LeanCoverings.Gamma18.gamma_beat_ok"
+      file: "lean_coverings/LeanCoverings/Cert_Gamma18.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "LeanCoverings.Gamma19.gamma_beat_ok"
+      file: "lean_coverings/LeanCoverings/Cert_Gamma19.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "LeanCoverings.Gamma21.gamma_beat_ok"
+      file: "lean_coverings/LeanCoverings/Cert_Gamma21.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "LeanCoverings.Theta21.theta_beat_ok"
+      file: "lean_coverings/LeanCoverings/Cert_Theta21.lean"
+      sorry_count: 0
+      axioms: []
+      comparator_config: "comparator.json"
+    - declaration: "LatticeCoverings.OpenCoveringsRecords.end_to_end_Theta_13"
+      file: "lean/LatticeCoverings/OpenCoveringsRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeCoverings.OpenCoveringsRecords.end_to_end_gamma_13"
+      file: "lean/LatticeCoverings/OpenCoveringsRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeCoverings.OpenCoveringsRecords.end_to_end_Theta_15"
+      file: "lean/LatticeCoverings/OpenCoveringsRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeCoverings.OpenCoveringsRecords.end_to_end_gamma_15"
+      file: "lean/LatticeCoverings/OpenCoveringsRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeCoverings.OpenCoveringsRecords.end_to_end_gamma_18"
+      file: "lean/LatticeCoverings/OpenCoveringsRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeCoverings.OpenCoveringsRecords.end_to_end_gamma_19"
+      file: "lean/LatticeCoverings/OpenCoveringsRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeCoverings.OpenCoveringsRecords.end_to_end_gamma_21"
+      file: "lean/LatticeCoverings/OpenCoveringsRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "LatticeCoverings.OpenCoveringsRecords.end_to_end_Theta_21"
+      file: "lean/LatticeCoverings/OpenCoveringsRecords.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+alignment:
+  notes: >-
+    Pure-Init exact integer arithmetic checks in lean_coverings/Challenge.lean are bridged
+    without gaps to Euclidean Voronoi cells, MeasureTheory.volume ball measures, and
+    AddSubgroup.relIndex lattice covolumes in lean/Challenge.lean.
+  statements:
+    - source: "Open World Record Theta_13 (L_{13,5}(19/20) < 7.762107)"
+      declaration: "LatticeCoverings.OpenCoveringsRecords.end_to_end_Theta_13"
+      file: "lean/LatticeCoverings/OpenCoveringsRecords.lean"
+      status: "exact"
+    - source: "Open World Record gamma_15 (L_{15,6}(1), gamma^2 < 37/12, 5-kernel replayed)"
+      declaration: "LeanCoverings.Gamma15.cert_ok"
+      file: "lean_coverings/LeanCoverings/Cert_Gamma15.lean"
+      status: "exact"
+    - source: "Open World Record Theta_21 (L_{21,8}(4/5) < 27.77314)"
+      declaration: "LatticeCoverings.OpenCoveringsRecords.end_to_end_Theta_21"
+      file: "lean/LatticeCoverings/OpenCoveringsRecords.lean"
+      status: "exact"
